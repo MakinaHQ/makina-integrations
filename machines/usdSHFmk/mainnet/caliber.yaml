@@ -109,7 +109,7 @@ positions:
   - id: "58188995019498269351990998811241544400028025897498018048504265407011379025921"
     group_id: "0"
     description: "Sky - sUSDS Savings Vault"
-    instructions: !include "../../../instructions/susds-vault.yaml"
+    instructions: !include "./instructions/susds-vault-liquidation.yaml"
     position_tokens: ["0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"]
     vars:
       label: "sUSDS Savings"
@@ -131,6 +131,12 @@ positions:
     description: "Pendle - PT-reUSD-10DEC2026 (liquidations and maturity redemption)"
     instructions: !include "./instructions/pendle-pt-reusd-10dec2026.yaml"
     position_tokens: ["0xeCfaFdC7741323a945A163ed068B5a3C43483957"]
+
+  - id: "73307872410491983713258853499261914113157211029624965275600187002644422136722" # keccak256("pendle.pt.PT-reUSD-20MAY2027")
+    group_id: "0"
+    description: "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+    instructions: !include "./instructions/pendle-pt-reusd-20may2027.yaml"
+    position_tokens: ["0x5fa2b8E778eefC416811cD13322faC6eB36f29E0"]
 
   # reUSD taken as Morpho collateral in liquidations, redeemed through Re's RedemptionGateway.
   # Needs addBaseToken(reUSD) and addBaseToken(sUSDe), the active payout token, before go-live.
@@ -187,6 +193,54 @@ positions:
       market_id: "0x4abde0597e71acc6d4dacd3d3edb2929e7289a40754a20eaeccaa66ff717be99"
       loan_token: ${token_list.mainnet.USDC}
       collateral_token: "0xCc5C22C7A6BCC25e66726AeF011dDE74289ED203" # mM1-USD
+
+  - id: "87042756899537978730121157505775346956755966150527665365129442683880018488949" # keccak256("morpho.liquidate.mainnet.0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7")
+    group_id: "0"
+    description: "Morpho - liquidate wmGLO/USDC 91.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate wmGLO/USDC 91.5% (0x7407…60b7)"
+      market_id: "0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7"
+      loan_token: ${token_list.mainnet.USDC}
+      collateral_token: "0xB8d692e46D624b3c650282Ed3011Bf6d7B1dB5e8" # wmGLO
+
+  # Reservoir's wsrUSD: srUSD -> rUSD -> USDC through Reservoir's PSM while it holds USDC.
+  # Needs addBaseToken(wsrUSD) and an OracleRegistry price before go-live; the exit is not
+  # built yet.
+  - id: "92197871768135271536899268499767447495984388209097436981590007420893370029829" # keccak256("morpho.liquidate.mainnet.0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb")
+    group_id: "0"
+    description: "Morpho - liquidate wsrUSD/USDC 94.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)"
+      market_id: "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb"
+      loan_token: ${token_list.mainnet.USDC}
+      collateral_token: "0xd3fD63209FA2D55B07A0f6db36C2f43900be3094" # wsrUSD
+
+  # Figure's PRIME (Hastra). The OracleRegistry already prices it; needs addBaseToken(PRIME)
+  # before go-live. The exit (Figure onboarding) is not built yet.
+  - id: "114108674662547646196158888435288392643054089325952299215887839542857195523239" # keccak256("morpho.liquidate.mainnet.0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d")
+    group_id: "0"
+    description: "Morpho - liquidate PRIME/USDC 86%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate PRIME/USDC 86% (0x755f…b64d)"
+      market_id: "0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d"
+      loan_token: ${token_list.mainnet.USDC}
+      collateral_token: ${token_list.mainnet.PRIME}
+
+  # Maple's syrupUSDC, redeemed through the pool's withdrawal queue. Needs
+  # addBaseToken(syrupUSDC) and an OracleRegistry price before go-live; the exit is not
+  # built yet. AUSD is already a base token.
+  - id: "103632847998287024670113814319484788666129759441841938336577976769221275981784" # keccak256("morpho.liquidate.mainnet.0xab3196447663a41382ba4b4d55eab3fa702ee2cf071db224fd72492953040056")
+    group_id: "0"
+    description: "Morpho - liquidate syrupUSDC/AUSD 91.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)"
+      market_id: "0xab3196447663a41382ba4b4d55eab3fa702ee2cf071db224fd72492953040056"
+      loan_token: ${token_list.mainnet.AUSD}
+      collateral_token: "0x80ac24aA929eaF5013f6436cdA2a7ba190f5Cc0b" # syrupUSDC
 
   # Harvesting
   - id: "777"

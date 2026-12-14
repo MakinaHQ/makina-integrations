@@ -84,6 +84,18 @@ positions:
       loan_token: ${token_list.base.USDC}
       collateral_token: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34" # USDe (Base)
 
+  # Figure's PRIME (Hastra). Needs addBaseToken(PRIME) and an OracleRegistry price for PRIME
+  # on Base before go-live; the exit (Figure onboarding) is not built yet.
+  - id: "85942536847572228231220977803935922729066080886981331848345455042782647873823" # keccak256("morpho.liquidate.base.0xae1cc0381fb28381ef9a846fc5150f3b7e9a4869bb07946506f7e4407c607030")
+    group_id: "0"
+    description: "Morpho - liquidate PRIME/USDC 86%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate PRIME/USDC 86% (0xae1c…7030)"
+      market_id: "0xae1cc0381fb28381ef9a846fc5150f3b7e9a4869bb07946506f7e4407c607030"
+      loan_token: ${token_list.base.USDC}
+      collateral_token: "0x91cea5EE73eEd4fa2bEde28C1f86128D725e523c" # PRIME (Base)
+
   # TODO: mGLO redemption (exit for the liquidated mGLO) through
   # instructions/midas-redemption.yaml against Midas's Base mGLO redemption vault
   # 0xa80f9bffff91cbc13314fefd05560032af018f18 (USDC payout, greenlist enforced). Needs

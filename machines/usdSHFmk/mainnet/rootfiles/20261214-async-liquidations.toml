@@ -1,5 +1,5 @@
 # this is a generated file - do not edit manually
-# root: 0xed37d107e307cfe9b4d707f116995a99d9b946815991ecaacde027b227b94c30
+# root: 0x504211498d4d1345c9e8b2ab4bd3772f2c6d72a33cddfaf8d5025b8bb76bebe2
 
 [tokens."${token_list.mainnet.AUSD}"]
 chainId = 1
@@ -7,6 +7,13 @@ address = "0x00000000efe302beaa2b3e6e1b18d08d69a9012a"
 name = "AUSD"
 decimals = 6
 symbol = "AUSD"
+
+[tokens."${token_list.mainnet.PRIME}"]
+chainId = 1
+address = "0x19ebb35279a16207ec4ba82799cc64715065f7f6"
+name = "Hastra PRIME"
+decimals = 6
+symbol = "PRIME"
 
 [tokens."${token_list.mainnet.USDC}"]
 chainId = 1
@@ -35,6 +42,13 @@ address = "0x5086bf358635b81d8c47c66d1c8b9e567db70c72"
 name = "Re Protocol Deposit Token"
 decimals = 18
 symbol = "reUSD"
+
+[tokens."${token_list.mainnet.sUSDS}"]
+chainId = 1
+address = "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd"
+name = "Savings USDS"
+decimals = 18
+symbol = "sUSDS"
 
 [instructions.grove-staking.account."USDS Staking"]
 position_id = "92407834921349093201686868411404863822331731626374400060155600152279197405795"
@@ -199,6 +213,22 @@ type = "MerklClaimData"
 name = "merkl_claim_data"
 field = "proofs"
 
+[instructions.morpho.account_0."Liquidate PRIME/USDC 86% (0x755f…b64d)"]
+position_id = "114108674662547646196158888435288392643054089325952299215887839542857195523239"
+description = "Morpho - liquidate PRIME/USDC 86%"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0x19ebb35279a16207ec4ba82799cc64715065f7f6"]
+position_tokens = []
+commands = []
+state = [
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+]
+bitmap = "255211775190703847597530955573826158592"
+inputs_slots = []
+
 [instructions.morpho.account_0."Liquidate mF-ONE/USDC 91.5% (0xef2c…d0ba)"]
 position_id = "90183780124464233487285609952172368033821174467079843756483689745734416240422"
 description = "Morpho - liquidate mF-ONE/USDC 91.5%"
@@ -254,6 +284,54 @@ is_debt = false
 group_id = "0"
 instruction_type = 1
 affected_tokens = ["0x5086bf358635b81d8c47c66d1c8b9e567db70c72"]
+position_tokens = []
+commands = []
+state = [
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+]
+bitmap = "255211775190703847597530955573826158592"
+inputs_slots = []
+
+[instructions.morpho.account_0."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)"]
+position_id = "103632847998287024670113814319484788666129759441841938336577976769221275981784"
+description = "Morpho - liquidate syrupUSDC/AUSD 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"]
+position_tokens = []
+commands = []
+state = [
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+]
+bitmap = "255211775190703847597530955573826158592"
+inputs_slots = []
+
+[instructions.morpho.account_0."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)"]
+position_id = "87042756899537978730121157505775346956755966150527665365129442683880018488949"
+description = "Morpho - liquidate wmGLO/USDC 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0xb8d692e46d624b3c650282ed3011bf6d7b1db5e8"]
+position_tokens = []
+commands = []
+state = [
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+]
+bitmap = "255211775190703847597530955573826158592"
+inputs_slots = []
+
+[instructions.morpho.account_0."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)"]
+position_id = "92197871768135271536899268499767447495984388209097436981590007420893370029829"
+description = "Morpho - liquidate wsrUSD/USDC 94.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0xd3fd63209fa2d55b07a0f6db36c2f43900be3094"]
 position_tokens = []
 commands = []
 state = [
@@ -714,6 +792,72 @@ state = [
 bitmap = "255211775190703847597530955573826158592"
 inputs_slots = []
 
+[instructions.morpho.liquidate_repaid_shares."Liquidate PRIME/USDC 86% (0x755f…b64d)"]
+position_id = "114108674662547646196158888435288392643054089325952299215887839542857195523239"
+description = "Morpho - liquidate PRIME/USDC 86%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x19ebb35279a16207ec4ba82799cc64715065f7f6",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x00000000000000000000000019ebb35279a16207ec4ba82799cc64715065f7f6",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
 [instructions.morpho.liquidate_repaid_shares."Liquidate mF-ONE/USDC 91.5% (0xef2c…d0ba)"]
 position_id = "90183780124464233487285609952172368033821174467079843756483689745734416240422"
 description = "Morpho - liquidate mF-ONE/USDC 91.5%"
@@ -978,6 +1122,204 @@ type = "Uint"
 [instructions.morpho.liquidate_repaid_shares."Liquidate reUSD/USDT 91.5% (0x9105…9e35)".inputs_slots.input_type.amount]
 token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
 
+[instructions.morpho.liquidate_repaid_shares."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)"]
+position_id = "103632847998287024670113814319484788666129759441841938336577976769221275981784"
+description = "Morpho - liquidate syrupUSDC/AUSD 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ff00000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ff00000000efe302beaa2b3e6e1b18d08d69a9012a",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0xab3196447663a41382ba4b4d55eab3fa702ee2cf071db224fd72492953040056",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x00000000000000000000000000000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0x00000000000000000000000080ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots.input_type.amount]
+token = "0x00000000efe302beaa2b3e6e1b18d08d69a9012a"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)"]
+position_id = "87042756899537978730121157505775346956755966150527665365129442683880018488949"
+description = "Morpho - liquidate wmGLO/USDC 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xb8d692e46d624b3c650282ed3011bf6d7b1db5e8",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x000000000000000000000000b8d692e46d624b3c650282ed3011bf6d7b1db5e8",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)"]
+position_id = "92197871768135271536899268499767447495984388209097436981590007420893370029829"
+description = "Morpho - liquidate wsrUSD/USDC 94.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x000000000000000000000000d3fd63209fa2d55b07a0f6db36c2f43900be3094",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
 [instructions.morpho.liquidate_repaid_shares."PT-reUSD-10DEC2026 / USDC 91.5%"]
 position_id = "4534653900577794508910448003030841549747250242774668131960239438156352997204"
 description = "Pendle - PT-reUSD-10DEC2026 (liquidations and maturity redemption)"
@@ -1103,6 +1445,264 @@ type = "Uint"
 
 [instructions.morpho.liquidate_repaid_shares."PT-reUSD-10DEC2026 / USDT 91.5%".inputs_slots.input_type.amount]
 token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+
+[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDC 91.5%"]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x3db97ef6275e32389d0b6fb5d342e8c1d04b6bd867d99cb8bdcef177a8dc5b3b",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x0000000000000000000000005fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
+[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDT 91.5%"]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xdac17f958d2ee523a2206206994597c13d831ec7"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0xcafdf03ed1f5eeb2cce2107dd0ba55faa56b86757b8b4737dccc3b0734acf7ec",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+  "0x0000000000000000000000005fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots.input_type.amount]
+token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+
+[instructions.morpho.liquidate_repaid_shares."sUSDS/USDT 96.5%"]
+position_id = "58188995019498269351990998811241544400028025897498018048504265407011379025921"
+description = "Sky - sUSDS Savings Vault"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xdac17f958d2ee523a2206206994597c13d831ec7"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d04050603000c018aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xac2597c4e15ea29efa36184abf705e394f22e0edf44f346c84763616398739be",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+  "0x000000000000000000000000a3931d71877c0e7a3148cb7eb4463524fec27fbd",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_repaid_shares."sUSDS/USDT 96.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_repaid_shares."sUSDS/USDT 96.5%".inputs_slots]]
+index = 1
+name = "repaid_shares"
+description = "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+type = "Uint"
+
+[[instructions.morpho.liquidate_repaid_shares."sUSDS/USDT 96.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_repaid_shares."sUSDS/USDT 96.5%".inputs_slots.input_type.amount]
+token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)"]
+position_id = "114108674662547646196158888435288392643054089325952299215887839542857195523239"
+description = "Morpho - liquidate PRIME/USDC 86%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x19ebb35279a16207ec4ba82799cc64715065f7f6",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x00000000000000000000000019ebb35279a16207ec4ba82799cc64715065f7f6",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots.input_type.amount]
+token = "0x19ebb35279a16207ec4ba82799cc64715065f7f6"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate PRIME/USDC 86% (0x755f…b64d)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
 
 [instructions.morpho.liquidate_seized_assets."Liquidate mF-ONE/USDC 91.5% (0xef2c…d0ba)"]
 position_id = "90183780124464233487285609952172368033821174467079843756483689745734416240422"
@@ -1380,6 +1980,213 @@ type = "Uint"
 [instructions.morpho.liquidate_seized_assets."Liquidate reUSD/USDT 91.5% (0x9105…9e35)".inputs_slots.input_type.amount]
 token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
 
+[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)"]
+position_id = "103632847998287024670113814319484788666129759441841938336577976769221275981784"
+description = "Morpho - liquidate syrupUSDC/AUSD 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ff00000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ff00000000efe302beaa2b3e6e1b18d08d69a9012a",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0xab3196447663a41382ba4b4d55eab3fa702ee2cf071db224fd72492953040056",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x00000000000000000000000000000000efe302beaa2b3e6e1b18d08d69a9012a",
+  "0x00000000000000000000000080ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots.input_type.amount]
+token = "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate syrupUSDC/AUSD 91.5% (0xab31…0056)".inputs_slots.input_type.amount]
+token = "0x00000000efe302beaa2b3e6e1b18d08d69a9012a"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)"]
+position_id = "87042756899537978730121157505775346956755966150527665365129442683880018488949"
+description = "Morpho - liquidate wmGLO/USDC 91.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xb8d692e46d624b3c650282ed3011bf6d7b1db5e8",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x000000000000000000000000b8d692e46d624b3c650282ed3011bf6d7b1db5e8",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots.input_type.amount]
+token = "0xb8d692e46d624b3c650282ed3011bf6d7b1db5e8"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wmGLO/USDC 91.5% (0x7407…60b7)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)"]
+position_id = "92197871768135271536899268499767447495984388209097436981590007420893370029829"
+description = "Morpho - liquidate wsrUSD/USDC 94.5%"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = [
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094",
+]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x000000000000000000000000d3fd63209fa2d55b07a0f6db36c2f43900be3094",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots.input_type.amount]
+token = "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094"
+
+[[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."Liquidate wsrUSD/USDC 94.5% (0x1590…72fb)".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
 [instructions.morpho.liquidate_seized_assets."PT-reUSD-10DEC2026 / USDC 91.5%"]
 position_id = "4534653900577794508910448003030841549747250242774668131960239438156352997204"
 description = "Pendle - PT-reUSD-10DEC2026 (liquidations and maturity redemption)"
@@ -1510,6 +2317,204 @@ description = "Most loan token Morpho may pull for this liquidation, in the loan
 type = "Uint"
 
 [instructions.morpho.liquidate_seized_assets."PT-reUSD-10DEC2026 / USDT 91.5%".inputs_slots.input_type.amount]
+token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%"]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x3db97ef6275e32389d0b6fb5d342e8c1d04b6bd867d99cb8bdcef177a8dc5b3b",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x0000000000000000000000005fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots.input_type.amount]
+token = "0x5fa2b8e778eefc416811cd13322fac6eb36f29e0"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDC 91.5%".inputs_slots.input_type.amount]
+token = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%"]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xdac17f958d2ee523a2206206994597c13d831ec7"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0xcafdf03ed1f5eeb2cce2107dd0ba55faa56b86757b8b4737dccc3b0734acf7ec",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+  "0x0000000000000000000000005fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots.input_type.amount]
+token = "0x5fa2b8e778eefc416811cd13322fac6eb36f29e0"
+
+[[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."PT-reUSD-20MAY2027 / USDT 91.5%".inputs_slots.input_type.amount]
+token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+
+[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%"]
+position_id = "58188995019498269351990998811241544400028025897498018048504265407011379025921"
+description = "Sky - sUSDS Savings Vault"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0xdac17f958d2ee523a2206206994597c13d831ec7"]
+position_tokens = []
+commands = [
+  "0x2c3c91578103ff0000000083bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x62de91e901830cff0000000d6e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018304ff000000046e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018305ff000000056e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018306ff000000066e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x62de91e9018307ff000000036e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x16694e5b01080dff000000086e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590108ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x16694e5b010904ff000000096e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590109ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x095ea7b3010b02ff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+  "0xd8eabcb841000000000000ffbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0d0405060300010c8aff00000000000000000000000000000000000000000000",
+  "0x095ea7b3010b0cff000000ffdac17f958d2ee523a2206206994597c13d831ec7",
+]
+state = [
+  "0x33c40185e5db418a44ff63453d84f629163460c395f5dca0bb1e04fa3c48a9cf",
+  "0xca51d611ef17011a672d8a848d82801516018fb737a033d0e95776daf0146e92",
+  "0x01af17d21a786ccc254623215b91e7b289a582c8f111361c137bc20245d22992",
+  "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000002",
+  "0x0000000000000000000000000000000000000000000000000000000000000003",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+  "0x000000000000000000000000a3931d71877c0e7a3148cb7eb4463524fec27fbd",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "42493757490249029311893581958337265664"
+
+[[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%".inputs_slots]]
+index = 0
+name = "borrower"
+description = "The borrower to liquidate. Must be liquidatable in this market at execution time."
+type = "Address"
+
+[[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%".inputs_slots]]
+index = 1
+name = "seized_assets"
+description = "Collateral to seize, in the collateral token's decimals."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%".inputs_slots.input_type.amount]
+token = "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd"
+
+[[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%".inputs_slots]]
+index = 2
+name = "max_repaid_assets"
+description = "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+type = "Uint"
+
+[instructions.morpho.liquidate_seized_assets."sUSDS/USDT 96.5%".inputs_slots.input_type.amount]
 token = "0xdac17f958d2ee523a2206206994597c13d831ec7"
 
 [instructions.morpho.redeem_vault.3F-steakUSDC]
@@ -2184,6 +3189,30 @@ state = [
 bitmap = "164824271477329568240072075474762727424"
 inputs_slots = []
 
+[instructions.pendle-pt.account-pt-asset-rate.PT-reUSD-20MAY2027]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"]
+position_tokens = ["0x5fa2b8e778eefc416811cd13322fac6eb36f29e0"]
+commands = [
+  "0x70a082310102ff00000000025fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0xabca0eab010304ff000000045542be50420e88dd7d5b4a3d488fa6ed82f6dac2",
+  "0xaa9a091201020405ff0000003d623b199e290358416415ea7e05b635e442e3c0",
+]
+state = [
+  "0x",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "0x000000000000000000000000beef123217647014429b7670329782e210884e89",
+  "0x000000000000000000000000081e16e607d66c87066ec56aa82dc98844bcb411",
+  "0x0000000000000000000000000000000000000000000000000000000000000384",
+  "0x000000000000000000000000000000000000000c9f2c9cd04674edea40000000",
+]
+bitmap = "164824271477329568240072075474762727424"
+inputs_slots = []
+
 [instructions.pendle-pt.redeem-matured.PT-reUSD-10DEC2026]
 position_id = "4534653900577794508910448003030841549747250242774668131960239438156352997204"
 description = "Pendle - PT-reUSD-10DEC2026 (liquidations and maturity redemption)"
@@ -2233,6 +3262,57 @@ description = "Least token_out to accept, in token_out decimals."
 type = "Uint"
 
 [instructions.pendle-pt.redeem-matured.PT-reUSD-10DEC2026.inputs_slots.input_type.amount]
+token = "0x5086bf358635b81d8c47c66d1c8b9e567db70c72"
+
+[instructions.pendle-pt.redeem-matured.PT-reUSD-20MAY2027]
+position_id = "73307872410491983713258853499261914113157211029624965275600187002644422136722"
+description = "Pendle - PT-reUSD-20MAY2027 (liquidations and maturity redemption)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x5086bf358635b81d8c47c66d1c8b9e567db70c72"]
+position_tokens = []
+commands = [
+  "0x2f13b60c01ff0000000000075fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x711ecf590107ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0x781c18db01ff0000000000075fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x16694e5b010307ff000000076e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590107ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0xafd27bf501ff0000000000075fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0x16694e5b010207ff000000076e2ed2f457c41f38556ab0c2b1185cc9e6563d8d",
+  "0x711ecf590107ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0xa9059cbb010300ff000000ff5fa2b8e778eefc416811cd13322fac6eb36f29e0",
+  "0xbcb7ea5d0104ff0000000003953ef92d2fbfdb204f3004ed6e45a7a45e63b58d",
+  "0x769f8e5d010403050106ffffe57ba57c2392c89cbf04ea24a53308dad964ae1e",
+]
+state = [
+  "0x7d3418f92ee10b9e6e314d56288f5f4bde6e091faf6083a3facf8a1162c0ee2f",
+  "0x5fd8864c2be7e74e338ce72adb9ee4dd6726b724a2d9e683ef64bc12aee7d068",
+  "0x000000000000000000000000e57ba57c2392c89cbf04ea24a53308dad964ae1e",
+  "0x000000000000000000000000953ef92d2fbfdb204f3004ed6e45a7a45e63b58d",
+  "0x000000000000000000000000beef123217647014429b7670329782e210884e89",
+  "0x0000000000000000000000005086bf358635b81d8c47c66d1c8b9e567db70c72",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+]
+bitmap = "82412135738664784120036037737381363712"
+
+[[instructions.pendle-pt.redeem-matured.PT-reUSD-20MAY2027.inputs_slots]]
+index = 0
+name = "pt_amount"
+description = "PT to redeem, in PT decimals. Usually the caliber's whole PT balance."
+type = "Uint"
+
+[instructions.pendle-pt.redeem-matured.PT-reUSD-20MAY2027.inputs_slots.input_type.amount]
+token = "0x5fa2b8e778eefc416811cd13322fac6eb36f29e0"
+
+[[instructions.pendle-pt.redeem-matured.PT-reUSD-20MAY2027.inputs_slots]]
+index = 1
+name = "min_token_out"
+description = "Least token_out to accept, in token_out decimals."
+type = "Uint"
+
+[instructions.pendle-pt.redeem-matured.PT-reUSD-20MAY2027.inputs_slots.input_type.amount]
 token = "0x5086bf358635b81d8c47c66d1c8b9e567db70c72"
 
 [instructions.re.account_0."reUSD Redemption"]
