@@ -139,7 +139,8 @@ positions:
     position_tokens: ["0x5fa2b8E778eefC416811cD13322faC6eB36f29E0"]
 
   # reUSD taken as Morpho collateral in liquidations, redeemed through Re's RedemptionGateway.
-  # Needs addBaseToken(reUSD) and addBaseToken(sUSDe), the active payout token, before go-live.
+  # Needs addBaseToken(reUSD) and addBaseToken(sUSDe), the active payout token, before go-live;
+  # the redeem legs revert until sUSDe is a base token.
   - id: "37611196340603059480325384631170655659320675888912929064662778164611977473709" # keccak256("morpho.liquidate.mainnet.0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed")
     group_id: "0"
     description: "Morpho - liquidate reUSD/USDC 91.5%"
@@ -169,6 +170,7 @@ positions:
       reusd_address: ${token_list.mainnet.reUSD}
       gateway_address: "0x8aEb9453EF22Cb38abC7a3Af9c208F65C1BfE31e"
       instant_redemption_address: "0xa31deEbb3680A3007120e74bCbDf4df36F042A40"
+      payout_token_address: ${token_list.mainnet.sUSDe}
 
   # Midas mTokens taken as Morpho collateral in liquidations. Needs addBaseToken and an
   # OracleRegistry price for each, before go-live.

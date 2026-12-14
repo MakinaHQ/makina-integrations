@@ -24,7 +24,7 @@ positions:
   - id: "107748699282353890608450452296395923511697059219688206203817978138856427849492"
     group_id: "0"
     description: "Morpho - Steakhouse Prime USDC Instant"
-    instructions: !include "../../../instructions/morpho-vault-v1-legacy.yaml"
+    instructions: !include "../../../instructions/morpho-vault.yaml"
     vars:
       label: "USDC Prime Instant"
       asset_address: ${token_list.base.USDC}
@@ -33,7 +33,7 @@ positions:
   - id: "112518405458259504721404525495674933003959058649730723355561134056878651038998"
     group_id: "0"
     description: "Morpho - Steakhouse USDC High Yield Instant"
-    instructions: !include "../../../instructions/morpho-vault-v1-legacy.yaml"
+    instructions: !include "../../../instructions/morpho-vault.yaml"
     vars:
       label: "USDC High Yield Instant"
       asset_address: ${token_list.base.USDC}
@@ -42,7 +42,7 @@ positions:
   - id: "15189847262677934881531015165791414976899845815171706841773772312513674845211"
     group_id: "0"
     description: "Morpho - Steakhouse USDC Turbo"
-    instructions: !include "../../../instructions/morpho-vault-v1-legacy.yaml"
+    instructions: !include "../../../instructions/morpho-vault.yaml"
     vars:
       label: "USDC Turbo"
       asset_address: ${token_list.base.USDC}

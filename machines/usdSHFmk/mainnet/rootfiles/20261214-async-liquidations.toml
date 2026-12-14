@@ -1,5 +1,5 @@
 # this is a generated file - do not edit manually
-# root: 0x504211498d4d1345c9e8b2ab4bd3772f2c6d72a33cddfaf8d5025b8bb76bebe2
+# root: 0x811eb238d99550cab4eb49abe1c99d68bbd870c7154b8bfc7dc7ba39d39f73f8
 
 [tokens."${token_list.mainnet.AUSD}"]
 chainId = 1
@@ -49,6 +49,13 @@ address = "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd"
 name = "Savings USDS"
 decimals = 18
 symbol = "sUSDS"
+
+[tokens."${token_list.mainnet.sUSDe}"]
+chainId = 1
+address = "0x9d39a5de30e57443bff2a8307a4256c8797a3497"
+name = "Staked USDe"
+decimals = 18
+symbol = "sUSDe"
 
 [instructions.grove-staking.account."USDS Staking"]
 position_id = "92407834921349093201686868411404863822331731626374400060155600152279197405795"
@@ -3331,67 +3338,87 @@ state = [
 bitmap = "255211775190703847597530955573826158592"
 inputs_slots = []
 
-[instructions.re.redeem."reUSD Redemption"]
+[instructions.re.redeem_checked."reUSD Redemption"]
 position_id = "10430719020175550785727655569839362911809325775093447110150665487574967858557"
 description = "Re Protocol reUSD instant redemption"
 is_debt = false
 group_id = "0"
 instruction_type = 0
-affected_tokens = []
+affected_tokens = ["0x9d39a5de30e57443bff2a8307a4256c8797a3497"]
 position_tokens = []
 commands = [
+  "0x70a082310103ff00000000059d39a5de30e57443bff2a8307a4256c8797a3497",
   "0x095ea7b3010200ff000000ff5086bf358635b81d8c47c66d1c8b9e567db70c72",
   "0xfbc3b807010001ff000000ff8aeb9453ef22cb38abc7a3af9c208f65c1bfe31e",
+  "0x70a082310103ff00000000039d39a5de30e57443bff2a8307a4256c8797a3497",
+  "0xb67d77c5010305ff000000033d623b199e290358416415ea7e05b635e442e3c0",
+  "0x21e5749b010304ff000000043d623b199e290358416415ea7e05b635e442e3c0",
+  "0x711ecf590104ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0xb4773329010301ff000000033d623b199e290358416415ea7e05b635e442e3c0",
+  "0x711ecf590103ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
 ]
 state = [
   "0xa53437cdd15ae281568bafe0517e67ed820999d0ed7ca29abbfa452c466e1820",
   "0xfe3a97aabe54dba17fc068890d2dca62084af219ff9162736e8a708c01f4d3f2",
   "0x000000000000000000000000a31deebb3680a3007120e74bcbdf4df36f042a40",
+  "0x000000000000000000000000beef123217647014429b7670329782e210884e89",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
 ]
-bitmap = "42535295865117307932921825928971026432"
+bitmap = "74436767763955288882613195375699296256"
 
-[[instructions.re.redeem."reUSD Redemption".inputs_slots]]
+[[instructions.re.redeem_checked."reUSD Redemption".inputs_slots]]
 index = 0
 name = "amount_shares"
 description = "Exact reUSD amount to redeem (18-dec)"
 type = "Uint"
 
-[[instructions.re.redeem."reUSD Redemption".inputs_slots]]
+[[instructions.re.redeem_checked."reUSD Redemption".inputs_slots]]
 index = 1
 name = "min_payout"
 description = "Minimum payout token to receive (slippage protection, sUSDe 18-dec)"
 type = "Uint"
 
-[instructions.re.redeem_relative."reUSD Redemption"]
+[instructions.re.redeem_relative_checked."reUSD Redemption"]
 position_id = "10430719020175550785727655569839362911809325775093447110150665487574967858557"
 description = "Re Protocol reUSD instant redemption"
 is_debt = false
 group_id = "0"
 instruction_type = 0
-affected_tokens = []
+affected_tokens = ["0x9d39a5de30e57443bff2a8307a4256c8797a3497"]
 position_tokens = []
 commands = [
-  "0x70a082310102ff00000000025086bf358635b81d8c47c66d1c8b9e567db70c72",
-  "0xaa9a091201020003ff0000023d623b199e290358416415ea7e05b635e442e3c0",
-  "0x095ea7b3010402ff000000ff5086bf358635b81d8c47c66d1c8b9e567db70c72",
-  "0xfbc3b807010201ff000000ff8aeb9453ef22cb38abc7a3af9c208f65c1bfe31e",
+  "0x70a082310104ff00000000069d39a5de30e57443bff2a8307a4256c8797a3497",
+  "0x70a082310104ff00000000075086bf358635b81d8c47c66d1c8b9e567db70c72",
+  "0xaa9a091201070002ff0000073d623b199e290358416415ea7e05b635e442e3c0",
+  "0x095ea7b3010307ff000000ff5086bf358635b81d8c47c66d1c8b9e567db70c72",
+  "0xfbc3b807010701ff000000ff8aeb9453ef22cb38abc7a3af9c208f65c1bfe31e",
+  "0x70a082310104ff00000000049d39a5de30e57443bff2a8307a4256c8797a3497",
+  "0xb67d77c5010406ff000000043d623b199e290358416415ea7e05b635e442e3c0",
+  "0x21e5749b010405ff000000053d623b199e290358416415ea7e05b635e442e3c0",
+  "0x711ecf590105ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
+  "0xb4773329010401ff000000043d623b199e290358416415ea7e05b635e442e3c0",
+  "0x711ecf590104ff00000000ff00c93e3b09ca2f544487d4298339765eadcd8353",
 ]
 state = [
   "0xc1f391695ad9edea00e1476e5c61b3c06bd63e06140b26c9bcd6e670140134df",
   "0xfe3a97aabe54dba17fc068890d2dca62084af219ff9162736e8a708c01f4d3f2",
-  "0x000000000000000000000000beef123217647014429b7670329782e210884e89",
   "0x0000000000000000000000000000000000000000000000000000000000002710",
   "0x000000000000000000000000a31deebb3680a3007120e74bcbdf4df36f042a40",
+  "0x000000000000000000000000beef123217647014429b7670329782e210884e89",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x",
+  "0x",
 ]
-bitmap = "74436767763955288882613195375699296256"
+bitmap = "79753679747094952374228423616820674560"
 
-[[instructions.re.redeem_relative."reUSD Redemption".inputs_slots]]
+[[instructions.re.redeem_relative_checked."reUSD Redemption".inputs_slots]]
 index = 0
 name = "bps_to_redeem"
 description = "Basis points of caliber's reUSD balance to redeem (10000 = 100%)"
 type = "Uint"
 
-[[instructions.re.redeem_relative."reUSD Redemption".inputs_slots]]
+[[instructions.re.redeem_relative_checked."reUSD Redemption".inputs_slots]]
 index = 1
 name = "min_payout"
 description = "Minimum payout token to receive (slippage protection, sUSDe 18-dec)"

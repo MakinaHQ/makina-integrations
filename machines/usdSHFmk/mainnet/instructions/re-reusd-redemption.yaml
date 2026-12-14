@@ -1,16 +1,25 @@
 # Re Protocol — reUSD instant redemption, for reUSD the caliber takes as Morpho collateral.
 # The exit legs and accounting of instructions/reusd-swap.yaml, without its swap-in: this
-# caliber never mints reUSD. reUSD and the payout token (sUSDe today) are base tokens, so the
-# position accounts as 0 and value conservation rests on the min_payout argument.
+# caliber never mints reUSD. reUSD and the payout token are base tokens, so the position
+# accounts as 0.
+#
+# Re pays whatever token its PayoutTokenRegistry has active (sUSDe today) and can switch it
+# at once, so the redeem legs use the *_checked actions: they pin the payout token and revert
+# unless at least min_payout of it arrives. They also declare it as their affected token, so
+# the caliber refuses them until addBaseToken(payout token) has run. reUSD is not declared:
+# it leaves the caliber, and declaring it would make the redemption a value-checked outflow
+# against a position that accounts as 0.
 #
 # Expected position vars:
 #   label                       string  — display name
 #   reusd_address               address — reUSD share token
 #   gateway_address             address — RedemptionGateway (instant redeem entry)
 #   instant_redemption_address  address — InstantRedemption (reUSD approval spender)
+#   payout_token_address        address — the payout token the legs accept (sUSDe)
 #
 # Expected caliber config:
 #   caliber_address
+#   boolean_helper_address
 #
 # Gate: RedemptionGateway.redeemInstant needs this caliber approved in Re's KYC registry.
 
@@ -27,28 +36,11 @@
 # ── SWAP OUT (absolute): reUSD -> sUSDe (gateway.redeemInstant) ───────────
 - is_debt: false
   instruction_type: "MANAGEMENT"
-  affected_tokens: [] # reUSD -> sUSDe, both base tokens
+  affected_tokens:
+    - ${position.payout_token_address} # must be a base token; reUSD out is not declared
   instruction:
     label: ${position.label}
-    path: "../../../blueprints/re/withdraw.yaml:redeem"
-    inputs:
-      gateway_address:
-        type: "address"
-        value: ${position.gateway_address}
-      instant_redemption_address:
-        type: "address"
-        value: ${position.instant_redemption_address}
-      reusd_address:
-        type: "address"
-        value: ${position.reusd_address}
-
-# ── SWAP OUT (relative): bps of reUSD balance -> sUSDe ────────────────────
-- is_debt: false
-  instruction_type: "MANAGEMENT"
-  affected_tokens: [] # reUSD -> sUSDe, both base tokens
-  instruction:
-    label: ${position.label}
-    path: "../../../blueprints/re/withdraw.yaml:redeem_relative"
+    path: "../../../blueprints/re/withdraw.yaml:redeem_checked"
     inputs:
       gateway_address:
         type: "address"
@@ -62,3 +54,37 @@
       caliber_address:
         type: "address"
         value: "${config.caliber_address}"
+      payout_token_address:
+        type: "address"
+        value: ${position.payout_token_address}
+      boolean_helper_address:
+        type: "address"
+        value: "${config.boolean_helper_address}"
+
+# ── SWAP OUT (relative): bps of reUSD balance -> sUSDe ────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.payout_token_address} # must be a base token; reUSD out is not declared
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/re/withdraw.yaml:redeem_relative_checked"
+    inputs:
+      gateway_address:
+        type: "address"
+        value: ${position.gateway_address}
+      instant_redemption_address:
+        type: "address"
+        value: ${position.instant_redemption_address}
+      reusd_address:
+        type: "address"
+        value: ${position.reusd_address}
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      payout_token_address:
+        type: "address"
+        value: ${position.payout_token_address}
+      boolean_helper_address:
+        type: "address"
+        value: "${config.boolean_helper_address}"
