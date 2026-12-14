@@ -25,7 +25,7 @@
 #     increase at Pendle's 15-minute TWAP in USDC; up to maxPositionIncreaseLossBps (1%) loss.
 #   - redeem: the PT position's decrease (1 USDC per PT after expiry) against the reUSD
 #     received at the OracleRegistry's reUSD price.
-# Cooldowns are keyed on (position, commands, direction). The market id sits in the state,
+# Cooldowns are keyed on (position, commands, direction). The market params sit in the state,
 # but the loan token is a command target, so the USDC and USDT leaves cool down separately;
 # markets of this PT that share a loan token would share one cooldown.
 #
@@ -46,21 +46,21 @@
       morpho_address:
         type: "address"
         value: "${config.morpho_address}"
-      caliber_helper_address:
-        type: "address"
-        value: "${config.caliber_helper_address}"
-      boolean_helper_address:
-        type: "address"
-        value: "${config.boolean_helper_address}"
-      market_id:
-        type: "bytes32"
-        value: "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64"
       loan_token:
         type: "address"
         value: ${token_list.mainnet.USDC}
       collateral_token:
         type: "address"
         value: "0xeCfaFdC7741323a945A163ed068B5a3C43483957" # PT-reUSD-10DEC2026
+      oracle:
+        type: "address"
+        value: "0x217d6DdCDB95112C51657F6270e8C079CFDB51f0"
+      irm:
+        type: "address"
+        value: "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      lltv:
+        type: "uint256"
+        value: "915000000000000000"
 
 - is_debt: false
   instruction_type: "MANAGEMENT"
@@ -83,21 +83,21 @@
       morpho_address:
         type: "address"
         value: "${config.morpho_address}"
-      caliber_helper_address:
-        type: "address"
-        value: "${config.caliber_helper_address}"
-      boolean_helper_address:
-        type: "address"
-        value: "${config.boolean_helper_address}"
-      market_id:
-        type: "bytes32"
-        value: "0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca"
       loan_token:
         type: "address"
         value: ${token_list.mainnet.USDT}
       collateral_token:
         type: "address"
         value: "0xeCfaFdC7741323a945A163ed068B5a3C43483957" # PT-reUSD-10DEC2026
+      oracle:
+        type: "address"
+        value: "0x217d6DdCDB95112C51657F6270e8C079CFDB51f0"
+      irm:
+        type: "address"
+        value: "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      lltv:
+        type: "uint256"
+        value: "915000000000000000"
 
 - is_debt: false
   instruction_type: "MANAGEMENT"

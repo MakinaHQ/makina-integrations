@@ -2,17 +2,17 @@
 # its own loan token balance and keeps the seized collateral as a base token. Pair it with
 # an exit position (an issuer redemption or a swap) for the collateral.
 #
-# Expected caliber vars (per-position):
-#   label:             string   — e.g. "mGLO/USDC 91.5% (0xe0cd…21d9) liquidation"
-#   market_id:         bytes32  — Morpho market identifier
-#   loan_token:        address  — the market's loan token; must be a caliber base token
-#   collateral_token:  address  — the market's collateral token; must be a caliber base token
-#                                 with an OracleRegistry price route
+# Expected caliber vars (per-position), the market's params in MarketParams order; their
+# keccak256(abi.encode(loan_token, collateral_token, oracle, irm, lltv)) is the market id:
+#   label:             string   — e.g. "Liquidate mGLO/USDC 91.5% (0xe0cd…21d9)"
+#   loan_token:        address  — must be a caliber base token
+#   collateral_token:  address  — must be a caliber base token with an OracleRegistry price route
+#   oracle:            address
+#   irm:               address
+#   lltv:              uint256  — WAD, e.g. 915000000000000000
 #
 # Expected config:
 #   morpho_address
-#   caliber_helper_address   — extractElementFromStaticTuple, addressEq
-#   boolean_helper_address   — revertIfFalse
 #
 # Preconditions before go-live (see blueprints/morpho/liquidate.yaml):
 #   - addBaseToken(collateral_token) executed on the caliber (risk-manager timelock).
@@ -29,25 +29,25 @@
   instruction:
     label: ${position.label}
     path: "../../../blueprints/morpho/liquidate.yaml:liquidate_seized_assets"
-    inputs:
+    inputs: &liquidate_inputs
       morpho_address:
         type: "address"
         value: "${config.morpho_address}"
-      caliber_helper_address:
-        type: "address"
-        value: "${config.caliber_helper_address}"
-      boolean_helper_address:
-        type: "address"
-        value: "${config.boolean_helper_address}"
-      market_id:
-        type: "bytes32"
-        value: ${position.market_id}
       loan_token:
         type: "address"
         value: ${position.loan_token}
       collateral_token:
         type: "address"
         value: ${position.collateral_token}
+      oracle:
+        type: "address"
+        value: ${position.oracle}
+      irm:
+        type: "address"
+        value: ${position.irm}
+      lltv:
+        type: "uint256"
+        value: ${position.lltv}
 
 # MANAGEMENT — liquidate by repaid borrow shares
 - is_debt: false
@@ -58,25 +58,7 @@
   instruction:
     label: ${position.label}
     path: "../../../blueprints/morpho/liquidate.yaml:liquidate_repaid_shares"
-    inputs:
-      morpho_address:
-        type: "address"
-        value: "${config.morpho_address}"
-      caliber_helper_address:
-        type: "address"
-        value: "${config.caliber_helper_address}"
-      boolean_helper_address:
-        type: "address"
-        value: "${config.boolean_helper_address}"
-      market_id:
-        type: "bytes32"
-        value: ${position.market_id}
-      loan_token:
-        type: "address"
-        value: ${position.loan_token}
-      collateral_token:
-        type: "address"
-        value: ${position.collateral_token}
+    inputs: *liquidate_inputs
 
 # ACCOUNTING — 0; the held collateral is valued by the caliber's base-token registry
 - is_debt: false

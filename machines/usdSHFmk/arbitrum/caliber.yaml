@@ -33,6 +33,22 @@ positions:
       asset_address: ${token_list.arbitrum.USDT0}
       vault_address: "0xbeeff77CE5C059445714E6A3490E273fE7F2492F"
 
+  # Liquidations — the caliber repays from its own USDG and holds the seized syrupUSDG. Needs
+  # addBaseToken(USDG) (the OracleRegistry already prices it) and an OracleRegistry price
+  # route, then addBaseToken, for syrupUSDG before go-live. The exit (bridging syrupUSDG to
+  # Ethereum and redeeming it through Maple's withdrawal queue) is not built yet.
+  - id: "97738594060470952124969788741524087851723194787560955213600395523057341276844" # keccak256("morpho.liquidate.arbitrum.0xfc2a80cb390c45e7e79ad24792123fbf5a96d4653db44e29646fa7af159dda7c")
+    group_id: "0"
+    description: "Morpho - liquidate syrupUSDG/USDG 91.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate syrupUSDG/USDG 91.5% (0xfc2a…da7c)"
+      loan_token: "0x004B506865409877C9fA29bfb1ebA929984B9bbC" # USDG (Arbitrum)
+      collateral_token: "0xE1B0dC5A21b10f1634fBfbE9976fBA2Ee2e1c762" # syrupUSDG (Arbitrum)
+      oracle: "0xA722399257215e716C8Aa084D06E4882580934ee"
+      irm: "0x66F30587FB8D4206918deb78ecA7d5eBbafD06DA"
+      lltv: "915000000000000000"
+
   # Harvest
   - id: "777"
     group_id: "0"
