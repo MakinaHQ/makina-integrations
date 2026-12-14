@@ -1,0 +1,184 @@
+# Accountable credit vault: LENDER position (deposit, async redeem, claim, cancel, accounting).
+#
+# One template for any AccountableAsyncRedeemVault whose permissionLevel() is None (0) or
+# Whitelist (2, the caliber must be setLenders-whitelisted first). KYC vaults (1) need an
+# Accountable signature appended to every call and are not supported.
+#
+# Deposits are synchronous ERC-4626; redemptions are ERC-7540 requests that are fulfilled
+# instantly when the vault holds enough idle assets and queued (FIFO) otherwise. Queued requests
+# clear when the borrower repays or when anyone calls processAvailableWithdrawals() on the
+# strategy after new liquidity arrives; claim_redeem does the latter before claiming.
+#
+# Which leg to use:
+#   liquidity covers the exit  -> redeem / redeem_relative (request + claim in one leaf; reverts,
+#                                 leaving nothing behind, if the request would be queued)
+#   liquidity does not         -> request_redeem / request_redeem_relative, then claim_redeem once
+#                                 the borrower repays or new deposits arrive (cancel_redeem to undo)
+# Off par, an instantly fulfilled request_redeem can revert MaxValueLossExceeded on a 1-wei
+# rounding loss with no asset inflow; redeem absorbs it. See withdraw.yaml.
+#
+# All legs touch only the vault asset, so affected_tokens = [asset] everywhere. The share token is
+# a position token (declare position_tokens: [vault_address] on the caliber position) and is
+# valued by ../blueprints/accountable/credit/account.yaml as
+#   (held + pending shares) at the share mark + claimable assets
+# which keeps request / fulfilment / cancel / claim NAV-neutral. The share mark is the strategy's
+# sharePrice() while the loan performs, and the shares' pro-rata claim on the vault's unreserved
+# assets once it is Repaid or in default (sharePrice() stays at par through a default in the
+# deposit period). See account.yaml.
+#
+# Expected position vars:
+#   label:            string   e.g. "Dialectic Delta Neutral (dialUSDC)"
+#   vault_address:    address  the vault, which is also the share token
+#   asset_address:    address  vault.asset()
+#   strategy_address: address  vault.strategy() (the AccountableOpenTerm proxy)
+#
+# Expected config:
+#   caliber_address
+#   unsigned_math_helper_address  (sub / mulDiv in withdraw.yaml; its guards subtract both ways,
+#                                  so either sub convention works)
+
+# ── DEPOSIT: asset -> shares (sync) ─────────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/deposit.yaml:deposit"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      asset_address:
+        type: "address"
+        value: ${position.asset_address}
+
+# ── ACCOUNTING: held + pending shares at the share mark, + claimable assets ──
+- is_debt: false
+  instruction_type: "ACCOUNTING"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/account.yaml:account"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      strategy_address:
+        type: "address"
+        value: ${position.strategy_address}
+
+# ── REQUEST REDEEM (absolute shares) ────────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:request_redeem"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+
+# ── REQUEST REDEEM (bps of the share balance; 10000 = full exit) ────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:request_redeem_relative"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      unsigned_math_helper:
+        type: "address"
+        value: "${config.unsigned_math_helper_address}"
+
+# ── CLAIM: process the queue with idle liquidity, then claim all fulfilled ──
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:claim_redeem"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      strategy_address:
+        type: "address"
+        value: ${position.strategy_address}
+
+# ── REDEEM: request + claim in one leaf (reverts unless fulfilled instantly) ─
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:redeem"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      unsigned_math_helper:
+        type: "address"
+        value: "${config.unsigned_math_helper_address}"
+
+# ── REDEEM (bps of the share balance; 10000 = full exit), request + claim ───
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:redeem_relative"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}
+      unsigned_math_helper:
+        type: "address"
+        value: "${config.unsigned_math_helper_address}"
+
+# ── CANCEL: return the whole pending request's shares to the caliber ────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${position.asset_address}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/accountable/credit/withdraw.yaml:cancel_redeem"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      vault_address:
+        type: "address"
+        value: ${position.vault_address}

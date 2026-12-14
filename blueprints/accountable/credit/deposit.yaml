@@ -1,0 +1,57 @@
+protocol: "accountable-credit"
+
+# Accountable credit vault (AccountableAsyncRedeemVault): LENDER side, deposit.
+#
+# Accountable vaults are ERC-4626 on the way IN and ERC-7540 (async) on the way OUT. Deposits are
+# synchronous: shares are minted in this transaction at the strategy's current sharePrice()
+# (1:1 while the loan is still inside its deposit period).
+#
+# The vault pulls the asset from the CONTROLLER, which is msg.sender for the 2-arg
+# deposit(uint256,address) overload, so the caliber approves the VAULT (not the strategy).
+#
+# Gates enforced on-chain, all of which revert the whole leaf:
+#   - assets >= MIN_AMOUNT_WEI (10_000 raw units) and >= loan().minDeposit (InsufficientAmount)
+#   - assets <= maxDeposit(): loan().maxCapacity minus net principal minus idle assets (ExceedsMaxDeposit)
+#   - loanState must be OngoingDynamic (DepositNotAllowed) and the strategy not paused
+#   - permissionLevel: None passes everyone; Whitelist needs allowed(caliber) == true
+#     (strategy.setLenders); KYC needs an Accountable signature appended to calldata, which a
+#     weiroll call cannot produce, so KYC vaults are NOT supported by this blueprint.
+#
+# Expected inputs (from instructions/accountable-credit.yaml):
+#   caliber_address - share receiver and controller
+#   vault_address   - the AccountableAsyncRedeemVault (also the share token)
+#   asset_address   - vault.asset()
+
+inputs:
+  caliber_address:
+    type: "address"
+  vault_address:
+    type: "address"
+  asset_address:
+    type: "address"
+
+actions:
+  deposit:
+    calls:
+      - description: "Approve the vault to pull the asset (it transferFroms the controller)"
+        target: "${inputs.asset_address}"
+        selector: "approve(address,uint256)"
+        parameters:
+          - type: "address"
+            value: "${inputs.vault_address}"
+          - type: "uint256"
+            value: "${input_slots.amount_to_deposit}"
+
+      - description: "Deposit: shares minted to the caliber at the current sharePrice()"
+        target: "${inputs.vault_address}"
+        selector: "deposit(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "${input_slots.amount_to_deposit}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+    input_slots:
+      amount_to_deposit:
+        type: "uint256"
+        description: "Amount of the vault asset to deposit (>= loan().minDeposit)"
