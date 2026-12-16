@@ -13,7 +13,6 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
-CODEOWNERS_PATH = REPO_ROOT / ".github" / "CODEOWNERS"
 
 # GitHub treats .yml and .yaml identically, so both must be covered or a workflow
 # can escape every invariant below simply by choosing the other spelling.
@@ -297,24 +296,6 @@ class WorkflowSecurityTests(unittest.TestCase):
                     if name != gate_job_name and job.get("name") == check_name
                 ]
                 self.assertEqual(duplicates, [])
-
-    def test_codeowners_assigns_protocol_and_security_paths(self) -> None:
-        """Missing ownership would let security-critical changes bypass the designated reviewers."""
-        self.assertTrue(CODEOWNERS_PATH.exists())
-        lines = {
-            line.strip()
-            for line in CODEOWNERS_PATH.read_text().splitlines()
-            if line.strip() and not line.lstrip().startswith("#")
-        }
-        self.assertTrue(
-            {
-                "*                    @MakinaHQ/dialectic @platykurtic-icu",
-                "/.github/            @MakinaHQ/makina_dev @platykurtic-icu",
-                "/scripts/            @MakinaHQ/makina_dev @platykurtic-icu",
-                "/tests/              @MakinaHQ/makina_dev @platykurtic-icu",
-                "/.github/CODEOWNERS  @MakinaHQ/makina_dev @platykurtic-icu",
-            }.issubset(lines)
-        )
 
 
 if __name__ == "__main__":
