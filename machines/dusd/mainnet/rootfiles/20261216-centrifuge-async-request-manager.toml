@@ -8059,7 +8059,6 @@ inputs_slots = []
 [instructions.morpho.emergency_redeem_vault_v2."Flowdesk AUSD RWA"]
 position_id = "208384069883257652684922644584564420340"
 description = "Morpho Vault AUSD Flowdesk RWA Strategy"
-tags = ["228339"]
 is_debt = false
 group_id = "0"
 instruction_type = 0

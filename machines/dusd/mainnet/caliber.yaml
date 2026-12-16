@@ -218,8 +218,6 @@ positions:
       label: "Flowdesk AUSD RWA"
       asset_address: ${token_list.mainnet.AUSD}
       vault_address: "0x32401B9fb79065Bc15949DE0BD43927492f02F0C"
-    tags:
-      - "228339:emergency_redeem_vault_v2"
 
   # ── Morpho Vault 3Jane ────────────────────────────────────────────
   - id: "319028358984478431816090771761707097811"
