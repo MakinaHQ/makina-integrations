@@ -1,0 +1,111 @@
+# Sky sUSDS Savings, plus liquidations of Morpho borrowers who post sUSDS as collateral.
+#
+# sUSDS is this position's position token, and Makina refuses a base token that is also a
+# position token, so the seized sUSDS joins this position: the liquidate leaves name only the
+# loan token as affected, and the account leaf values the seized sUSDS in USDS like the rest.
+# The redeem leaves below are its exit (sUSDS -> USDS -> USDC through Sky's LitePSM).
+#
+# The first five leaves are instructions/susds-vault.yaml unchanged.
+#
+# Morpho market: sUSDS/USDT 96.5% 0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b
+# (oracle 0x0C426d174FC88B7A25d59945Ab2F7274Bf7B4C79). USDT is already a base token.
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/sky/susds/deposit.yaml:deposit_vault"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: ${config.caliber_address}
+      referral_code:
+        type: "uint16"
+        value: ${position.referral_code}
+
+- is_debt: false
+  instruction_type: "ACCOUNTING"
+  affected_tokens:
+    - ${token_list.mainnet.USDS}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/sky/susds/account.yaml:account_vault"
+    inputs:
+      subject:
+        type: "address"
+        value: ${config.caliber_address}
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/sky/susds/withdraw.yaml:redeem_vault"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: ${config.caliber_address}
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/sky/susds/withdraw.yaml:redeem_vault_relative"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: ${config.caliber_address}
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: ${position.label}
+    path: "../../../blueprints/sky/susds/withdraw.yaml:withdraw_vault"
+    inputs:
+      caliber_address:
+        type: "address"
+        value: ${config.caliber_address}
+
+# ── Liquidate, sUSDS/USDT 96.5% ────────────────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDT}
+  instruction:
+    label: "sUSDS/USDT 96.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_seized_assets"
+    inputs: &liquidate_usdt
+      morpho_address:
+        type: "address"
+        value: "${config.morpho_address}"
+      loan_token:
+        type: "address"
+        value: ${token_list.mainnet.USDT}
+      collateral_token:
+        type: "address"
+        value: ${token_list.mainnet.sUSDS}
+      oracle:
+        type: "address"
+        value: "0x0C426d174FC88B7A25d59945Ab2F7274Bf7B4C79"
+      irm:
+        type: "address"
+        value: "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      lltv:
+        type: "uint256"
+        value: "965000000000000000"
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDT}
+  instruction:
+    label: "sUSDS/USDT 96.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_repaid_shares"
+    inputs: *liquidate_usdt

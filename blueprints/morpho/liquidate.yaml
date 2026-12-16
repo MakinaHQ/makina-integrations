@@ -1,0 +1,211 @@
+protocol: "morpho"
+
+# Morpho Blue liquidation from the caliber's own balance — no callback, no flash loan.
+#
+# The caliber repays a borrower's debt in one fixed market and receives the seized
+# collateral, which it then holds until an exit position (an issuer redemption, a swap)
+# turns it back into the loan token. Built for collateral that cannot be sold inside the
+# liquidation transaction, so the caliber's capital is what makes the liquidation possible.
+#
+# ## No callback, on purpose
+# Morpho's `liquidate(..., data)` calls `onMorphoLiquidate` on msg.sender when `data` is
+# non-empty. The Caliber implements no such callback, so `data` is always empty and Morpho
+# pulls the repaid loan token from the caliber with transferFrom after sending the
+# collateral. The caliber must therefore hold the loan token before the call.
+#
+# ## The price guard is the caliber's own value check
+# Use as a MANAGEMENT instruction whose position accounts to 0 (see `account_0` below)
+# and whose affected_tokens are [loan token, collateral token]; both must be caliber base
+# tokens. With a zero position change, Caliber._managePosition reverts on ANY fall in the
+# affected tokens' OracleRegistry value (`_checkPositionMinDelta(0, loss, maxLossBps)`
+# needs loss == 0). A liquidation therefore goes through only if the OracleRegistry values
+# the seized collateral at or above the loan token paid. Morpho pays collateral worth
+# repaid × LIF at the MARKET oracle, so the leaf works while the OracleRegistry price of the
+# collateral stays above (market oracle price ÷ LIF). If it falls further, every call
+# reverts with MaxValueLossExceeded.
+#
+# ## Fixed market, variable borrower and size
+# The five market params are fixed inputs, so the leaf can only liquidate the one market
+# whose id is keccak256(abi.encode(params)); Morpho reverts "market not created" for
+# params that name no market. Market params never change for an id, so nothing is read
+# from Morpho first, and loan_token and collateral_token are the params themselves, so
+# the affected_tokens can never disagree with the market. No caliber or boolean helper is
+# needed. The borrower and the size are input slots (left out of the leaf hash), chosen at
+# execution time.
+#
+# ## Allowance
+# The caliber approves `max_repaid_assets` of the loan token to Morpho, which pulls only
+# what the liquidation repays, and then resets the allowance to 0 so nothing is left open.
+# A liquidation that would repay more than `max_repaid_assets` reverts in transferFrom.
+#
+# ## Cooldown
+# Caliber cooldowns are keyed on (position id, commands, direction), not on the state. The
+# market params are state and the loan token is a command target, so within one position
+# each action runs once per caliber cooldown per loan token (120 s on usdSHFmk as of
+# 2026-11-19). A position holding several markets with the same loan token (e.g. one PT lent
+# against in two USDC markets) liquidates them one at a time.
+#
+# ## Two sizing modes
+# - liquidate_seized_assets: name the collateral amount to seize (partial liquidations).
+# - liquidate_repaid_shares: name the borrow shares to repay (closing a position exactly,
+#   e.g. all of `position(id, borrower).borrowShares`).
+# Morpho requires exactly one of seizedAssets and repaidShares to be zero.
+
+inputs:
+  morpho_address:
+    type: "address"
+  # The market's params, in MarketParams order. Their keccak256(abi.encode(...)) is the market id.
+  loan_token:
+    type: "address"
+  collateral_token:
+    type: "address"
+  oracle:
+    type: "address"
+  irm:
+    type: "address"
+  lltv:
+    type: "uint256"
+
+actions:
+  # ==========================================================================
+  # liquidate_seized_assets: seize an exact collateral amount.
+  # ==========================================================================
+  liquidate_seized_assets:
+    calls:
+      - description: "Approve Morpho to pull at most max_repaid_assets of the loan token"
+        target: "${inputs.loan_token}"
+        selector: "approve(address,uint256)"
+        parameters:
+          - type: "address"
+            value: "${inputs.morpho_address}"
+          - type: "uint256"
+            value: "${input_slots.max_repaid_assets}"
+
+      - description: "Liquidate: seize an exact collateral amount, repay what it costs (no callback)"
+        target: "${inputs.morpho_address}"
+        selector: "liquidate((address,address,address,address,uint256),address,uint256,uint256,bytes)"
+        parameters:
+          - type: "(address,address,address,address,uint256)"
+            value:
+              - type: "address"
+                value: "${inputs.loan_token}"
+              - type: "address"
+                value: "${inputs.collateral_token}"
+              - type: "address"
+                value: "${inputs.oracle}"
+              - type: "address"
+                value: "${inputs.irm}"
+              - type: "uint256"
+                value: "${inputs.lltv}"
+          - type: "address"
+            value: "${input_slots.borrower}"
+          - type: "uint256"
+            value: "${input_slots.seized_assets}"
+          - type: "uint256"
+            value: "0"
+          - type: "bytes"
+            value: "0x"
+
+      - description: "Reset the loan token allowance to 0"
+        target: "${inputs.loan_token}"
+        selector: "approve(address,uint256)"
+        parameters:
+          - type: "address"
+            value: "${inputs.morpho_address}"
+          - type: "uint256"
+            value: "0"
+
+    input_slots:
+      borrower:
+        type: "address"
+        description: "The borrower to liquidate. Must be liquidatable in this market at execution time."
+      seized_assets:
+        type: "uint256"
+        input_type:
+          amount:
+            token: ${inputs.collateral_token}
+        description: "Collateral to seize, in the collateral token's decimals."
+      max_repaid_assets:
+        type: "uint256"
+        input_type:
+          amount:
+            token: ${inputs.loan_token}
+        description: "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+
+  # ==========================================================================
+  # liquidate_repaid_shares: repay an exact number of borrow shares.
+  # ==========================================================================
+  liquidate_repaid_shares:
+    calls:
+      - description: "Approve Morpho to pull at most max_repaid_assets of the loan token"
+        target: "${inputs.loan_token}"
+        selector: "approve(address,uint256)"
+        parameters:
+          - type: "address"
+            value: "${inputs.morpho_address}"
+          - type: "uint256"
+            value: "${input_slots.max_repaid_assets}"
+
+      - description: "Liquidate: repay an exact number of borrow shares, seize what they buy (no callback)"
+        target: "${inputs.morpho_address}"
+        selector: "liquidate((address,address,address,address,uint256),address,uint256,uint256,bytes)"
+        parameters:
+          - type: "(address,address,address,address,uint256)"
+            value:
+              - type: "address"
+                value: "${inputs.loan_token}"
+              - type: "address"
+                value: "${inputs.collateral_token}"
+              - type: "address"
+                value: "${inputs.oracle}"
+              - type: "address"
+                value: "${inputs.irm}"
+              - type: "uint256"
+                value: "${inputs.lltv}"
+          - type: "address"
+            value: "${input_slots.borrower}"
+          - type: "uint256"
+            value: "0"
+          - type: "uint256"
+            value: "${input_slots.repaid_shares}"
+          - type: "bytes"
+            value: "0x"
+
+      - description: "Reset the loan token allowance to 0"
+        target: "${inputs.loan_token}"
+        selector: "approve(address,uint256)"
+        parameters:
+          - type: "address"
+            value: "${inputs.morpho_address}"
+          - type: "uint256"
+            value: "0"
+
+    input_slots:
+      borrower:
+        type: "address"
+        description: "The borrower to liquidate. Must be liquidatable in this market at execution time."
+      repaid_shares:
+        type: "uint256"
+        description: "Borrow shares to repay (Morpho shares, not assets). Use the borrower's full borrowShares to close the position."
+      max_repaid_assets:
+        type: "uint256"
+        input_type:
+          amount:
+            token: ${inputs.loan_token}
+        description: "Most loan token Morpho may pull for this liquidation, in the loan token's decimals. Must not exceed the caliber's balance."
+
+  # ==========================================================================
+  # account_0: the liquidation position never holds value of its own.
+  # ==========================================================================
+  # The seized collateral and the loan token are caliber base tokens, valued by the
+  # caliber's base-token registry. Accounting returns 0 so nothing is counted twice, and
+  # so the management value check above runs with a zero position change. Same shape as
+  # blueprints/noon-otc/account.yaml:account_0.
+  account_0:
+    calls: []
+
+    reserved_slots:
+      - type: "uint256"
+        value: "${builtins.UINT256_0}"
+      - type: "uint256"
+        value: "${builtins.UINT256_MAX}"

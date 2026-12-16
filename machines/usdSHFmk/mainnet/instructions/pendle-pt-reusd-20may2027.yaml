@@ -1,0 +1,163 @@
+# PT-reUSD-20MAY2027 — liquidate Morpho borrowers who post it as collateral, hold the PT as a
+# position valued by Pendle's oracle, and redeem it at maturity into reUSD. Same leaves as
+# pendle-pt-reusd-10dec2026.yaml; only the addresses, the markets and the decimals differ.
+#
+#   PT      0x5fa2b8E778eefC416811cD13322faC6eB36f29E0 (18 decimals, expiry 2027-05-20)
+#   YT      0x953eF92d2FbFdB204f3004Ed6E45a7a45e63b58D
+#   SY      0xE57Ba57c2392C89cbf04eA24a53308daD964AE1E (18 decimals; yield token and only tokenOut reUSD)
+#   market  0x081e16e607d66c87066ec56aa82dc98844bcb411 (Pendle; accounting asset USDC-scaled18
+#           0xaE8fC9288685516d2Eca717056ca69303B348752, USDC at 18 decimals, so the PT-to-asset
+#           rate is a USDC rate)
+#   reUSD   0x5086bf358635B81D8C47C66d1C8b9E567Db70c72 (18 decimals)
+#
+# Morpho markets (both 91.5% LLTV, oracle 0x500c08C14004dc62934be8923db02B47bA07E27f over Ojo's
+# feed 0xCC84c47214fa4e0945B1C467DcB6B0B144F5e329, which returned exactly Pendle's 15-minute
+# getPtToAssetRate on 2026-12-14, so the liquidation gain is exactly Morpho's bonus):
+#   USDC 0x3db97ef6275e32389d0b6fb5d342e8c1d04b6bd867d99cb8bdcef177a8dc5b3b
+#   USDT 0xcafdf03ed1f5eeb2cce2107dd0ba55faa56b86757b8b4737dccc3b0734acf7ec
+# The AUSD market 0x0581ef747cbab91a832c9ae318cd1ae6818b36a7a7a3da4c718751ad7b10676e holds
+# about 1 AUSD and is left out.
+#
+# Before go-live: addBaseToken(reUSD) on this caliber, as for PT-reUSD-10DEC2026.
+#
+# Value checks and cooldowns: as in pendle-pt-reusd-10dec2026.yaml. decimals_adjustment is
+# 1e30 here because the PT has 18 decimals and the accounting is in 6-decimal USDC.
+
+# ── Liquidate, USDC market ─────────────────────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: "PT-reUSD-20MAY2027 / USDC 91.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_seized_assets"
+    inputs: &liquidate_usdc
+      morpho_address:
+        type: "address"
+        value: "${config.morpho_address}"
+      loan_token:
+        type: "address"
+        value: ${token_list.mainnet.USDC}
+      collateral_token:
+        type: "address"
+        value: "0x5fa2b8E778eefC416811cD13322faC6eB36f29E0" # PT-reUSD-20MAY2027
+      oracle:
+        type: "address"
+        value: "0x500c08C14004dc62934be8923db02B47bA07E27f"
+      irm:
+        type: "address"
+        value: "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      lltv:
+        type: "uint256"
+        value: "915000000000000000"
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: "PT-reUSD-20MAY2027 / USDC 91.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_repaid_shares"
+    inputs: *liquidate_usdc
+
+# ── Liquidate, USDT market ─────────────────────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDT}
+  instruction:
+    label: "PT-reUSD-20MAY2027 / USDT 91.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_seized_assets"
+    inputs: &liquidate_usdt
+      morpho_address:
+        type: "address"
+        value: "${config.morpho_address}"
+      loan_token:
+        type: "address"
+        value: ${token_list.mainnet.USDT}
+      collateral_token:
+        type: "address"
+        value: "0x5fa2b8E778eefC416811cD13322faC6eB36f29E0" # PT-reUSD-20MAY2027
+      oracle:
+        type: "address"
+        value: "0x500c08C14004dc62934be8923db02B47bA07E27f"
+      irm:
+        type: "address"
+        value: "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      lltv:
+        type: "uint256"
+        value: "915000000000000000"
+
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - ${token_list.mainnet.USDT}
+  instruction:
+    label: "PT-reUSD-20MAY2027 / USDT 91.5%"
+    path: "../../../blueprints/morpho/liquidate.yaml:liquidate_repaid_shares"
+    inputs: *liquidate_usdt
+
+# ── Account: PT balance x Pendle PT-to-asset rate, in USDC ─────────────────────
+- is_debt: false
+  instruction_type: "ACCOUNTING"
+  affected_tokens:
+    - ${token_list.mainnet.USDC}
+  instruction:
+    label: "PT-reUSD-20MAY2027"
+    path: "../../../blueprints/pendle-pt/account.yaml:account-pt-asset-rate"
+    inputs:
+      pt_token_address:
+        type: "address"
+        value: "0x5fa2b8E778eefC416811cD13322faC6eB36f29E0"
+      unsigned_math_helper_address:
+        type: "address"
+        value: "${config.unsigned_math_helper_address}"
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      pendle_pylp_oracle_address:
+        type: "address"
+        value: "0x5542be50420E88dd7D5B4a3D488FA6ED82F6DAc2" # Pendle PY/LP oracle, as used by dbit
+      twap_duration:
+        type: "uint32"
+        value: "900" # 15 minutes
+      pendle_market_address:
+        type: "address"
+        value: "0x081e16e607d66c87066ec56aa82dc98844bcb411"
+      decimals_adjustment:
+        type: "uint256"
+        value: "1000000000000000000000000000000" # 1e30: 18-decimal PT valued in 6-decimal USDC
+      vault_token_address:
+        type: "address"
+        value: ${token_list.mainnet.USDC} # unused by account-pt-asset-rate
+
+# ── Redeem at maturity: PT -> SY -> reUSD ──────────────────────────────────────
+- is_debt: false
+  instruction_type: "MANAGEMENT"
+  affected_tokens:
+    - "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72" # reUSD, a base token once added
+  instruction:
+    label: "PT-reUSD-20MAY2027"
+    path: "../../../blueprints/pendle-pt/redeem.yaml:redeem-matured"
+    inputs:
+      pt_token_address:
+        type: "address"
+        value: "0x5fa2b8E778eefC416811cD13322faC6eB36f29E0"
+      yt_address:
+        type: "address"
+        value: "0x953eF92d2FbFdB204f3004Ed6E45a7a45e63b58D"
+      sy_address:
+        type: "address"
+        value: "0xE57Ba57c2392C89cbf04eA24a53308daD964AE1E"
+      token_out_address:
+        type: "address"
+        value: "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72" # reUSD
+      caliber_address:
+        type: "address"
+        value: "${config.caliber_address}"
+      caliber_helper_address:
+        type: "address"
+        value: "${config.caliber_helper_address}"
+      boolean_helper_address:
+        type: "address"
+        value: "${config.boolean_helper_address}"
