@@ -1,0 +1,369 @@
+protocol: "accountable-credit"
+
+# Accountable credit vault (AccountableAsyncRedeemVault): LENDER side, async redemption.
+#
+# Redemptions are ERC-7540 requests that the caliber both owns and controls:
+#
+#   1. [caliber]   request_redeem   shares caliber -> vault (escrowed, NOT burned)
+#        - enough idle liquidity  -> fulfilled in the same call (requestId 0, claimable now)
+#        - otherwise              -> FIFO queue entry (one per controller; repeats add to it)
+#   2. [anyone]    fulfilment       borrower repay(), or strategy.processAvailableWithdrawals()
+#                                   once the vault holds idle assets again. Each fulfilment fixes
+#                                   the price for those shares (sharePrice() at that moment) and
+#                                   reserves the assets in the vault.
+#   3. [caliber]   claim_redeem     reserved assets vault -> caliber, escrowed shares burned
+#
+# The vault reads `controller == msg.sender` and `owner == msg.sender`, so no operator approval
+# and no share allowance is needed: the caliber is owner, controller and receiver throughout.
+#
+# Gates, all reverting the leaf: shares >= MIN_AMOUNT_WEI (10_000) and >= loan().minRedeem on the
+# request (InsufficientShares); a claim needs at least MIN_AMOUNT_WEI claimable (InsufficientAmount),
+# so a smaller remainder (0.01 of a 6-decimal asset) waits for the next fulfilment; a paused strategy blocks
+# request, claim and cancel alike.
+#
+# NAV continuity: blueprints/accountable/credit/account.yaml values escrowed (pending) shares at
+# sharePrice() and claimable assets at face, so request, fulfilment, cancel and claim all move
+# value between buckets without changing the position's total.
+#
+# Expected inputs (from instructions/accountable-credit.yaml):
+#   caliber_address      - owner, controller and receiver
+#   vault_address        - the AccountableAsyncRedeemVault (also the share token)
+#   strategy_address     - vault.strategy() (AccountableOpenTerm proxy); only claim_redeem uses it
+#   unsigned_math_helper - mulDiv / sub helper (relative legs and the redeem guard)
+
+inputs:
+  caliber_address:
+    type: "address"
+  vault_address:
+    type: "address"
+  strategy_address:
+    type: "address"
+  unsigned_math_helper:
+    type: "address"
+
+actions:
+  # ── Step 1, absolute: request an exact number of shares ──────────────────────
+  # Meant for QUEUEING. When available liquidity covers the request it is fulfilled instantly
+  # instead; at par (deposit period) that is exactly NAV-neutral, but off par the claimable
+  # amount is floor-rounded and the position can drop by 1 wei with no asset inflow, which the
+  # caliber rejects (MaxValueLossExceeded); seen on the Monad fork. Use redeem when liquidity
+  # covers the exit.
+  request_redeem:
+    calls:
+      - description: "Request redemption: shares escrowed in the vault; fulfilled instantly if idle liquidity covers them, queued otherwise"
+        target: "${inputs.vault_address}"
+        selector: "requestRedeem(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${input_slots.shares_to_redeem}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+    input_slots:
+      shares_to_redeem:
+        type: "uint256"
+        description: "Number of vault shares to redeem (>= loan().minRedeem)"
+
+  # ── Step 1, relative: request a bps fraction of the caliber's share balance ──
+  # 10000 bps requests the full balance (the exact exit, with no stale share count).
+  request_redeem_relative:
+    calls:
+      - description: "Read the caliber's share balance"
+        target: "${inputs.vault_address}"
+        selector: "balanceOf(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "share_balance"
+          type: "uint256"
+
+      - description: "shares = balance * bps / 10000"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "mulDiv(uint256,uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.share_balance}"
+          - type: "uint256"
+            value: "${input_slots.bps_to_redeem}"
+          - type: "uint256"
+            value: "10000"
+        return:
+          name: "shares_to_redeem"
+          type: "uint256"
+
+      - description: "Request redemption of the computed share amount"
+        target: "${inputs.vault_address}"
+        selector: "requestRedeem(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.shares_to_redeem}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+    input_slots:
+      bps_to_redeem:
+        type: "uint256"
+        description: "Basis points of the caliber's share balance to redeem (10000 = 100%)"
+
+  # ── Step 3: claim everything that has been fulfilled ─────────────────────────
+  #
+  # processAvailableWithdrawals() is permissionless: it accrues interest and fulfils the FIFO
+  # queue with whatever idle liquidity the vault holds, which is how a queued request clears
+  # when liquidity came from new deposits rather than a borrower repayment. It is a no-op
+  # when there is nothing to process.
+  #
+  # Claims with withdraw(maxWithdraw) rather than redeem(maxRedeem): maxWithdraw is the exact
+  # reserved asset amount (the sum over fulfilments), and withdrawing it zeroes both claimable
+  # buckets.
+  claim_redeem:
+    calls:
+      - description: "Fulfil queued requests with any idle vault liquidity (permissionless, FIFO)"
+        target: "${inputs.strategy_address}"
+        selector: "processAvailableWithdrawals()"
+        parameters: []
+
+      - description: "Read the claimable asset amount (reserved for the caliber, fixed at fulfilment)"
+        target: "${inputs.vault_address}"
+        selector: "maxWithdraw(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "claimable_assets"
+          type: "uint256"
+
+      - description: "Claim: reserved assets to the caliber, escrowed shares burned (reverts if nothing is claimable)"
+        target: "${inputs.vault_address}"
+        selector: "withdraw(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.claimable_assets}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+  # ── Steps 1 + 3 in one leaf: exit now, all or nothing ────────────────────────
+  #
+  # The vault decides at request time, all or nothing: if available liquidity covers the
+  # request's assets it is fulfilled in the same call (pendingRedeemRequest goes up by `shares`
+  # and straight back down), otherwise the whole request is queued (pending stays up). The leaf
+  # reads pending before and after and requires them EQUAL, so it reverts, leaving no request
+  # behind, whenever this request would be queued. That holds even if an older request of the
+  # caliber is still queued, and it means a successful redeem never leaves a new queue entry.
+  # Use request_redeem to queue deliberately.
+  #
+  # Equality is checked with two checked subtractions in both orders: one of them underflows as
+  # soon as the values differ. Using both orders keeps the guard independent of the helper's
+  # argument convention (the Monad unsigned math helper's sub(a, b) returns b - a).
+  #
+  # Prefer this leg over request_redeem whenever liquidity covers the exit and the share price is
+  # off par: an instant fulfilment then carries a floor-rounding loss of up to 1 wei with no
+  # asset inflow, which the caliber rejects (MaxValueLossExceeded) on request_redeem but absorbs
+  # here, where the claim brings the assets in within the same leaf.
+  redeem:
+    calls:
+      - description: "Pending shares before the request"
+        target: "${inputs.vault_address}"
+        selector: "pendingRedeemRequest(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "0"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "pending_before"
+          type: "uint256"
+
+      - description: "Request redemption (instantly fulfilled when available liquidity covers it, queued otherwise)"
+        target: "${inputs.vault_address}"
+        selector: "requestRedeem(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${input_slots.shares_to_redeem}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+      - description: "Pending shares after the request"
+        target: "${inputs.vault_address}"
+        selector: "pendingRedeemRequest(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "0"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "pending_after"
+          type: "uint256"
+
+      - description: "Guard 1/2: pending_after and pending_before differ in one direction -> one of the two subs underflows"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.pending_after}"
+          - type: "uint256"
+            value: "${returns.pending_before}"
+
+      - description: "Guard 2/2: reverts the leaf unless pending is unchanged, i.e. this request was fulfilled instantly"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.pending_before}"
+          - type: "uint256"
+            value: "${returns.pending_after}"
+
+      - description: "Read the claimable asset amount (includes this request's assets)"
+        target: "${inputs.vault_address}"
+        selector: "maxWithdraw(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "claimable_assets"
+          type: "uint256"
+
+      - description: "Claim everything claimable: reserved assets to the caliber, escrowed shares burned"
+        target: "${inputs.vault_address}"
+        selector: "withdraw(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.claimable_assets}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+    input_slots:
+      shares_to_redeem:
+        type: "uint256"
+        description: "Number of vault shares to redeem (>= loan().minRedeem)"
+
+  # ── Steps 1 + 3, relative: exit a bps fraction now (10000 = full exit) ───────
+  redeem_relative:
+    calls:
+      - description: "Read the caliber's share balance"
+        target: "${inputs.vault_address}"
+        selector: "balanceOf(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "share_balance"
+          type: "uint256"
+
+      - description: "shares = balance * bps / 10000"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "mulDiv(uint256,uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.share_balance}"
+          - type: "uint256"
+            value: "${input_slots.bps_to_redeem}"
+          - type: "uint256"
+            value: "10000"
+        return:
+          name: "shares_to_redeem"
+          type: "uint256"
+
+      - description: "Pending shares before the request"
+        target: "${inputs.vault_address}"
+        selector: "pendingRedeemRequest(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "0"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "pending_before"
+          type: "uint256"
+
+      - description: "Request redemption (instantly fulfilled when available liquidity covers it, queued otherwise)"
+        target: "${inputs.vault_address}"
+        selector: "requestRedeem(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.shares_to_redeem}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+      - description: "Pending shares after the request"
+        target: "${inputs.vault_address}"
+        selector: "pendingRedeemRequest(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "0"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "pending_after"
+          type: "uint256"
+
+      - description: "Guard 1/2: pending_after and pending_before differ in one direction -> one of the two subs underflows"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.pending_after}"
+          - type: "uint256"
+            value: "${returns.pending_before}"
+
+      - description: "Guard 2/2: reverts the leaf unless pending is unchanged, i.e. this request was fulfilled instantly"
+        target: "${inputs.unsigned_math_helper}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.pending_before}"
+          - type: "uint256"
+            value: "${returns.pending_after}"
+
+      - description: "Read the claimable asset amount (includes this request's assets)"
+        target: "${inputs.vault_address}"
+        selector: "maxWithdraw(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "claimable_assets"
+          type: "uint256"
+
+      - description: "Claim everything claimable: reserved assets to the caliber, escrowed shares burned"
+        target: "${inputs.vault_address}"
+        selector: "withdraw(uint256,address,address)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.claimable_assets}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+
+    input_slots:
+      bps_to_redeem:
+        type: "uint256"
+        description: "Basis points of the caliber's share balance to redeem (10000 = 100%)"
+
+  # ── Cancel: pull the whole pending (unfulfilled) request back ────────────────
+  # Returns every still-pending share to the caliber and drops the queue entry. Already
+  # fulfilled (claimable) assets are untouched and stay claimable. Reverts
+  # NoPendingRedeemRequest when nothing is pending.
+  cancel_redeem:
+    calls:
+      - description: "Cancel the pending redeem request; escrowed shares return to the caliber"
+        target: "${inputs.vault_address}"
+        selector: "cancelRedeemRequest(address,address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+          - type: "address"
+            value: "${inputs.caliber_address}"
