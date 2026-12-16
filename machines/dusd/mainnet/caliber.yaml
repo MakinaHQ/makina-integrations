@@ -135,15 +135,6 @@ positions:
       label: "MEV Capital USDC"
       asset_address: ${token_list.mainnet.USDC}
       vault_address: "0xd63070114470f685b75B74D60EEc7c1113d33a3D"
-  - id: "287972541400220405479010366660803291000"
-    group_id: "0"
-    description: "Morpho Vault eUSD Gauntlet Core"
-    instructions: !include "../../../instructions/morpho-vault-v1.yaml"
-    position_tokens: ["0xc080f56504e0278828A403269DB945F6c6D6E014"]
-    vars:
-      label: "Gauntlet eUSD Core"
-      asset_address: ${token_list.mainnet.eUSD}
-      vault_address: "0xc080f56504e0278828A403269DB945F6c6D6E014"
   - id: "77590748279218246310796884579338401703"
     group_id: "0"
     description: "Morpho Vault USDC Smokehouse"
@@ -227,8 +218,6 @@ positions:
       label: "Flowdesk AUSD RWA"
       asset_address: ${token_list.mainnet.AUSD}
       vault_address: "0x32401B9fb79065Bc15949DE0BD43927492f02F0C"
-    tags:
-      - "228339:emergency_redeem_vault_v2"
 
   # ── Morpho Vault 3Jane ────────────────────────────────────────────
   - id: "319028358984478431816090771761707097811"
