@@ -24,6 +24,6 @@ jobs:
           fetch-depth: 0 # full history needed to diff against base branch
           persist-credentials: false
 
-      - uses: MakinaHQ/transpiler/.github/actions/verify-rootfiles@main
+      - uses: MakinaHQ/transpiler/.github/actions/verify-rootfiles@a7b945704a7fce3f7105c2cf0960bb3bd716d2aa # main
         with:
           token-list: token-lists/prod-token-list.json
