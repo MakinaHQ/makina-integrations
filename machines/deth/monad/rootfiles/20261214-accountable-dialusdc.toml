@@ -1,0 +1,225 @@
+# this is a generated file - do not edit manually
+# root: 0x7c455c56790ab34318a9865cd4bd9234b89df2a1b6c58a0948bb205874a9eade
+
+[tokens."${token_list.monad.USDC}"]
+chainId = 143
+address = "0x754704bc059f8c67012fed69bc8a327a5aafb603"
+name = "USDC"
+decimals = 6
+symbol = "USDC"
+
+[instructions.accountable-credit.account.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 1
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = ["0x4f4805453a41a2935acbbfad9ad57720bbabcea6"]
+commands = [
+  "0x70a082310106ff00000000074f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xf5a23d8d010206ff000000024f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x771602f7010702ff000000023d623b199e290358416415ea7e05b635e442e3c0",
+  "0x07a2d13a0102ff00000000074f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x01e1d11401ff0000000000084f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x9f30851201ff0000000000094f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb67d77c5010809ff000000093d623b199e290358416415ea7e05b635e442e3c0",
+  "0x18160ddd01ff0000000000084f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x70a082310103ff00000000034f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xdc20c8ff01ff00000000000a4f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb67d77c501030aff0000000a3d623b199e290358416415ea7e05b635e442e3c0",
+  "0xb67d77c501080aff0000000a3d623b199e290358416415ea7e05b635e442e3c0",
+  "0x6d5433e6010a04ff0000000a3d623b199e290358416415ea7e05b635e442e3c0",
+  "0xaa9a09120102090aff00000a3d623b199e290358416415ea7e05b635e442e3c0",
+  "0x25af34cd01ff000000000009702d3fced65577997cf9467d5c278a9b4e244eb2",
+  "0x21e5749b010905ff000000093d623b199e290358416415ea7e05b635e442e3c0",
+  "0x8a5f132b01090a07ff0000093d623b199e290358416415ea7e05b635e442e3c0",
+  "0xce96cb770106ff00000000064f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x771602f7010906ff000000003d623b199e290358416415ea7e05b635e442e3c0",
+]
+state = [
+  "0x",
+  "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x0000000000000000000000004f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "0x0000000000000000000000000000000000000000000000000000000000000004",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+  "0x",
+  "0x",
+  "0x",
+  "0x",
+]
+bitmap = "167482727468899399985879689595323416576"
+inputs_slots = []
+
+[instructions.accountable-credit.cancel_redeem.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = ["0x2d0777d8010000ff000000ff4f4805453a41a2935acbbfad9ad57720bbabcea6"]
+state = ["0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915"]
+bitmap = "170141183460469231731687303715884105728"
+inputs_slots = []
+
+[instructions.accountable-credit.claim_redeem.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = [
+  "0x352ece3501ff0000000000ff702d3fced65577997cf9467d5c278a9b4e244eb2",
+  "0xce96cb770100ff00000000014f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb460af9401010000ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+]
+state = [
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+  "0x",
+]
+bitmap = "170141183460469231731687303715884105728"
+inputs_slots = []
+
+[instructions.accountable-credit.deposit.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = [
+  "0x095ea7b3010100ff000000ff754704bc059f8c67012fed69bc8a327a5aafb603",
+  "0x6e553f65010002ff000000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+]
+state = [
+  "0x4a444f324d327a31a252465094d0cf0bf263cc614b736fad77deec31792c3a1e",
+  "0x0000000000000000000000004f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+]
+bitmap = "127605887595351923798765477786913079296"
+
+[[instructions.accountable-credit.deposit.dialUSDC.inputs_slots]]
+index = 0
+name = "amount_to_deposit"
+description = "Amount of the vault asset to deposit (>= loan().minDeposit)"
+type = "Uint"
+
+[instructions.accountable-credit.redeem.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = [
+  "0xf5a23d8d010102ff000000034f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x7d41c86e01000202ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xf5a23d8d010102ff000000014f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb67d77c5010103ff000000ff88cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0xb67d77c5010301ff000000ff88cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0xce96cb770102ff00000000014f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb460af9401010202ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+]
+state = [
+  "0xb15298e086a78295e2256286b6732ccd460871f4fab230771100451e181985d6",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+  "0x",
+]
+bitmap = "127605887595351923798765477786913079296"
+
+[[instructions.accountable-credit.redeem.dialUSDC.inputs_slots]]
+index = 0
+name = "shares_to_redeem"
+description = "Number of vault shares to redeem (>= loan().minRedeem)"
+type = "Uint"
+
+[instructions.accountable-credit.redeem_relative.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = [
+  "0x70a082310103ff00000000044f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xaa9a091201040001ff00000488cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0xf5a23d8d010203ff000000014f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0x7d41c86e01040303ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xf5a23d8d010203ff000000024f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb67d77c5010201ff000000ff88cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0xb67d77c5010102ff000000ff88cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0xce96cb770103ff00000000024f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xb460af9401020303ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+]
+state = [
+  "0xc1f391695ad9edea00e1476e5c61b3c06bd63e06140b26c9bcd6e670140134df",
+  "0x0000000000000000000000000000000000000000000000000000000000002710",
+  "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+  "0x",
+]
+bitmap = "148873535527910577765226390751398592512"
+
+[[instructions.accountable-credit.redeem_relative.dialUSDC.inputs_slots]]
+index = 0
+name = "bps_to_redeem"
+description = "Basis points of the caliber's share balance to redeem (10000 = 100%)"
+type = "Uint"
+
+[instructions.accountable-credit.request_redeem.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = ["0x7d41c86e01000101ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6"]
+state = [
+  "0xb15298e086a78295e2256286b6732ccd460871f4fab230771100451e181985d6",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+]
+bitmap = "85070591730234615865843651857942052864"
+
+[[instructions.accountable-credit.request_redeem.dialUSDC.inputs_slots]]
+index = 0
+name = "shares_to_redeem"
+description = "Number of vault shares to redeem (>= loan().minRedeem)"
+type = "Uint"
+
+[instructions.accountable-credit.request_redeem_relative.dialUSDC]
+position_id = "16936479635339999058179229261592217964194407057779613324816772738453247670040"
+description = "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+is_debt = false
+group_id = "0"
+instruction_type = 0
+affected_tokens = ["0x754704bc059f8c67012fed69bc8a327a5aafb603"]
+position_tokens = []
+commands = [
+  "0x70a082310102ff00000000034f4805453a41a2935acbbfad9ad57720bbabcea6",
+  "0xaa9a091201030001ff00000388cd4caf33a89c528c79d808cd8465655e68fb42",
+  "0x7d41c86e01030202ff0000ff4f4805453a41a2935acbbfad9ad57720bbabcea6",
+]
+state = [
+  "0xc1f391695ad9edea00e1476e5c61b3c06bd63e06140b26c9bcd6e670140134df",
+  "0x0000000000000000000000000000000000000000000000000000000000002710",
+  "0x000000000000000000000000d1a2d9df5db842da2ee81075fa441602b2352915",
+  "0x",
+]
+bitmap = "127605887595351923798765477786913079296"
+
+[[instructions.accountable-credit.request_redeem_relative.dialUSDC.inputs_slots]]
+index = 0
+name = "bps_to_redeem"
+description = "Basis points of the caliber's share balance to redeem (10000 = 100%)"
+type = "Uint"

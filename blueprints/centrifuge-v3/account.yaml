@@ -62,10 +62,14 @@ constants:
     type: "address"
     value: "0x6E2ED2f457c41F38556Ab0c2b1185cc9e6563d8D"
   # Centrifuge V3 AsyncRequestManager — the mainnet singleton every pool's vaults are filed
-  # into, and the owner of the raw, UNGATED request state.
+  # into, and the owner of the raw, UNGATED request state. It must equal the vault's
+  # `manager()`: requests are recorded on that contract, so reading any other one values an
+  # in-flight request at 0 and the request reverts with MaxValueLossExceeded. Centrifuge
+  # migrated JAAA from 0xF48256AbDDf96EcDDc4B3DbD23E8C1921f9761Ae to this manager on
+  # 2026-12-15 (tx 0x306f9ebbaa4622bd225b0e10f03129d37f9038acec76dc9142756284048644d4).
   async_request_manager_address:
     type: "address"
-    value: "0xF48256AbDDf96EcDDc4B3DbD23E8C1921f9761Ae"
+    value: "0x6Be399321C6c4Ea0C1446FA5bDC05DB4a01C3851"
 
 inputs:
   caliber_address:

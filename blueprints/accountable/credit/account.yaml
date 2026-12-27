@@ -1,0 +1,314 @@
+protocol: "accountable-credit"
+
+# Accountable credit vault (AccountableAsyncRedeemVault + AccountableOpenTerm): LENDER position
+# accounting.
+#
+# The share token has no oracle, so it is a POSITION token, never a base token. The whole
+# position is reported in ONE slot, denominated in the vault asset, as the sum of three
+# disjoint buckets:
+#
+#   held      balanceOf(caliber)                 shares in the caliber          -> at the share mark
+#   pending   pendingRedeemRequest(0, caliber)   escrowed, not yet fulfilled    -> at the share mark
+#   claimable maxWithdraw(caliber)               fulfilled, assets reserved     -> at face
+#
+#   value = (held + pending) * share mark + claimable
+#
+# The buckets are disjoint by construction: requestRedeem moves shares out of balanceOf into
+# the vault's escrow (pending); fulfilment moves them from pending to claimable (redeemShares /
+# maxWithdraw) at the then-current price; the claim burns the escrowed shares and pays the
+# reserved assets. The escrowed shares never come back into balanceOf except via cancel, which
+# zeroes pending. Do NOT add maxRedeem / claimableRedeemRequest: both are the share-side view
+# of `claimable` and would double count it.
+#
+# ## Share mark: performing loan (loanState() <= 4)
+# convertToAssets(shares) = shares * sharePrice() / precision(), the price deposits and
+# redemptions settle at: (idle assets + outstanding debt incl. accrued interest - accrued fees)
+# / totalSupply, or 1e36 (par) during the deposit period. It is a view (accrual is previewed,
+# not written) and is not gated by pause. previewRedeem / previewWithdraw unconditionally revert
+# on this vault (async redemption), hence convertToAssets. The outstanding principal is carried
+# at face: that is credit risk on the borrower, by design.
+#
+# ## Share mark: loan over (loanState() >= 5: Repaid, InDefault, InDefaultClaims)
+# The shares' pro-rata claim on the assets the vault holds and has not reserved for fulfilled
+# requests, with nothing for outstanding debt:
+#
+#   shares * (totalAssets() - reservedLiquidity()) / (totalSupply() - fulfilled shares)
+#   fulfilled shares = balanceOf(vault) - totalQueuedShares()
+#
+# (The vault escrows every requested share in its own balance; the queued ones are still
+# pending, the rest are fulfilled and burn on claim. Their assets are reservedLiquidity.)
+#
+# sharePrice() is not usable here:
+#   - _sharePrice() returns par for the whole deposit period BEFORE it looks at the loan state,
+#     so a default during the deposit period stays at par: after coverDefault(500 USDC) on a
+#     fully drawn 2,000 USDC loan it reports 2,000 against 500 in the vault.
+#   - In InDefault (default accepted, not covered) it keeps the debt at face plus interest, and
+#     coverDefault may never come.
+#   - acceptDefault() has no state check: once a default has been accepted, anyone can call it
+#     again and move InDefaultClaims back to InDefault, which switches sharePrice() from
+#     assetShareRatio() back to debt at face.
+#   - assetShareRatio() (= totalAssets / totalSupply here; the open-term strategy has no accrued
+#     assets) counts reserved assets and their escrowed shares. When they were fulfilled at a
+#     different price (par during the deposit period, the pre-default price), it misprices every
+#     other share: with 500 USDC reserved for the caliber at par and nothing else in the vault,
+#     it would still mark the caliber's remaining shares at 500 / supply each.
+# A defaultLoan() whose timelock has not been accepted is not a default yet and is marked as
+# performing. Rejected (4) is never reached by AccountableOpenTerm (rejectTerms goes back to
+# Initialized). If an upgrade appends states after InDefaultClaims, they are marked as "loan
+# over", which can only under-value the position.
+#
+# ## No branching
+# Weiroll cannot branch, so both marks are computed on every call and
+# ternary(loanState > 4, loan-over value, performing value) picks one. Neither branch can
+# revert on a live vault: reservedLiquidity <= totalAssets (fulfilment only reserves free
+# liquidity), totalQueuedShares <= balanceOf(vault) <= totalSupply, and max(…, 1) keeps the
+# division defined when no share is outstanding (the caliber then holds none either).
+#
+# ## Safe when flat
+# Every per-lender getter returns 0 for an address with no position, so the slot is 0 and the
+# caliber closes the position.
+#
+# ## Math helper
+# All arithmetic goes through the constant Makina math helper, whose sub(a, b) is a - b. Do not
+# swap in a caliber's `unsigned_math_helper_address`: on Monad that key is 0x88cD…FB42, whose
+# sub(a, b) returns b - a. The constant helper is deployed at the same address on Ethereum,
+# Base, Arbitrum and Monad (2738 bytes on each).
+#
+# Expected inputs (from instructions/accountable-credit.yaml):
+#   caliber_address   - the lender being valued
+#   vault_address     - the AccountableAsyncRedeemVault (also the share token)
+#   strategy_address  - vault.strategy(), the AccountableOpenTerm proxy (loanState)
+
+constants:
+  math_helper_address:
+    type: "address"
+    value: "0x3D623B199E290358416415eA7e05B635E442e3c0"
+  loan_state_last_performing:
+    type: "uint256"
+    value: "4" # Rejected; Repaid = 5, InDefault = 6, InDefaultClaims = 7
+
+inputs:
+  caliber_address:
+    type: "address"
+  vault_address:
+    type: "address"
+  strategy_address:
+    type: "address"
+
+actions:
+  account:
+    calls:
+      # ---- Caliber's shares -------------------------------------------------
+      - description: "Shares held by the caliber"
+        target: "${inputs.vault_address}"
+        selector: "balanceOf(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "held_shares"
+          type: "uint256"
+
+      - description: "Shares escrowed in a pending (unfulfilled) redeem request; the request id argument is ignored"
+        target: "${inputs.vault_address}"
+        selector: "pendingRedeemRequest(uint256,address)"
+        parameters:
+          - type: "uint256"
+            value: "0"
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "pending_shares"
+          type: "uint256"
+
+      - description: "held + pending shares"
+        target: "${constants.math_helper_address}"
+        selector: "add(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.held_shares}"
+          - type: "uint256"
+            value: "${returns.pending_shares}"
+        return:
+          name: "total_shares"
+          type: "uint256"
+
+      # ---- Performing mark: the strategy's share price ----------------------
+      - description: "Performing mark: shares at sharePrice() (asset units)"
+        target: "${inputs.vault_address}"
+        selector: "convertToAssets(uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.total_shares}"
+        return:
+          name: "performing_value"
+          type: "uint256"
+
+      # ---- Loan-over mark: pro-rata claim on unreserved assets ---------------
+      - description: "Vault assets on hand (idle + reserved for fulfilled requests)"
+        target: "${inputs.vault_address}"
+        selector: "totalAssets()"
+        parameters: []
+        return:
+          name: "vault_assets"
+          type: "uint256"
+
+      - description: "Assets reserved for fulfilled, unclaimed requests"
+        target: "${inputs.vault_address}"
+        selector: "reservedLiquidity()"
+        parameters: []
+        return:
+          name: "reserved_assets"
+          type: "uint256"
+
+      - description: "Unreserved assets = totalAssets - reservedLiquidity"
+        target: "${constants.math_helper_address}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.vault_assets}"
+          - type: "uint256"
+            value: "${returns.reserved_assets}"
+        return:
+          name: "free_assets"
+          type: "uint256"
+
+      - description: "Total share supply (includes escrowed shares)"
+        target: "${inputs.vault_address}"
+        selector: "totalSupply()"
+        parameters: []
+        return:
+          name: "supply"
+          type: "uint256"
+
+      - description: "Escrowed shares (queued + fulfilled, unclaimed)"
+        target: "${inputs.vault_address}"
+        selector: "balanceOf(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.vault_address}"
+        return:
+          name: "escrowed_shares"
+          type: "uint256"
+
+      - description: "Escrowed shares still queued (not fulfilled)"
+        target: "${inputs.vault_address}"
+        selector: "totalQueuedShares()"
+        parameters: []
+        return:
+          name: "queued_shares"
+          type: "uint256"
+
+      - description: "Fulfilled, unclaimed shares = escrowed - queued"
+        target: "${constants.math_helper_address}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.escrowed_shares}"
+          - type: "uint256"
+            value: "${returns.queued_shares}"
+        return:
+          name: "fulfilled_shares"
+          type: "uint256"
+
+      - description: "Shares with a claim on the unreserved assets = supply - fulfilled"
+        target: "${constants.math_helper_address}"
+        selector: "sub(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.supply}"
+          - type: "uint256"
+            value: "${returns.fulfilled_shares}"
+        return:
+          name: "open_supply"
+          type: "uint256"
+
+      - description: "Keep the divisor non-zero when no share is outstanding"
+        target: "${constants.math_helper_address}"
+        selector: "max(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.open_supply}"
+          - type: "uint256"
+            value: "1"
+        return:
+          name: "open_supply_nonzero"
+          type: "uint256"
+
+      - description: "Loan-over mark: shares * unreserved assets / open supply (floor)"
+        target: "${constants.math_helper_address}"
+        selector: "mulDiv(uint256,uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.total_shares}"
+          - type: "uint256"
+            value: "${returns.free_assets}"
+          - type: "uint256"
+            value: "${returns.open_supply_nonzero}"
+        return:
+          name: "loan_over_value"
+          type: "uint256"
+
+      # ---- Pick the mark by loan state --------------------------------------
+      - description: "Loan state (enum LoanState)"
+        target: "${inputs.strategy_address}"
+        selector: "loanState()"
+        parameters: []
+        return:
+          name: "loan_state"
+          type: "uint256"
+
+      - description: "Loan over: Repaid, InDefault or InDefaultClaims"
+        target: "${constants.math_helper_address}"
+        selector: "gt(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.loan_state}"
+          - type: "uint256"
+            value: "${constants.loan_state_last_performing}"
+        return:
+          name: "is_loan_over"
+          type: "bool"
+
+      - description: "Shares value = loan over ? loan-over mark : performing mark"
+        target: "${constants.math_helper_address}"
+        selector: "ternary(bool,uint256,uint256)"
+        parameters:
+          - type: "bool"
+            value: "${returns.is_loan_over}"
+          - type: "uint256"
+            value: "${returns.loan_over_value}"
+          - type: "uint256"
+            value: "${returns.performing_value}"
+        return:
+          name: "shares_value"
+          type: "uint256"
+
+      # ---- Claimable assets at face -----------------------------------------
+      - description: "Assets already reserved for the caliber by fulfilled requests, not yet claimed"
+        target: "${inputs.vault_address}"
+        selector: "maxWithdraw(address)"
+        parameters:
+          - type: "address"
+            value: "${inputs.caliber_address}"
+        return:
+          name: "claimable_assets"
+          type: "uint256"
+
+      - description: "Position value = shares value + claimable assets"
+        target: "${constants.math_helper_address}"
+        selector: "add(uint256,uint256)"
+        parameters:
+          - type: "uint256"
+            value: "${returns.shares_value}"
+          - type: "uint256"
+            value: "${returns.claimable_assets}"
+        return:
+          name: "position_value"
+          type: "uint256"
+
+    reserved_slots:
+      - type: "uint256"
+        value: "${returns.position_value}"
+      - type: "uint256"
+        value: "${builtins.UINT256_MAX}"

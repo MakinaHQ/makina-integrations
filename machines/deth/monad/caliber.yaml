@@ -1,3 +1,20 @@
-config: {}
+config:
+  caliber_address:
+    type: "address"
+    value: "0xD1A2d9DF5db842DA2Ee81075Fa441602B2352915"
+  unsigned_math_helper_address:
+    type: "address"
+    value: "0x88cD4CAf33a89c528C79d808Cd8465655E68FB42"
 
-positions: []
+positions:
+  # ── Accountable credit vaults, lender (group_id: 0) ──────────────
+  - id: "16936479635339999058179229261592217964194407057779613324816772738453247670040" # keccak256("accountable.monad.dialusdc")
+    group_id: "0"
+    description: "Accountable Dialectic Delta Neutral Vault (dialUSDC)"
+    instructions: !include "../../../instructions/accountable-credit.yaml"
+    position_tokens: ["0x4f4805453a41A2935aCBBfad9ad57720bBAbCea6"]
+    vars:
+      label: "dialUSDC"
+      vault_address: "0x4f4805453a41A2935aCBBfad9ad57720bBAbCea6"
+      asset_address: ${token_list.monad.USDC}
+      strategy_address: "0x702d3FCeD65577997cf9467D5C278a9B4e244eb2"
