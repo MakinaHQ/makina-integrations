@@ -5,6 +5,9 @@ config:
   caliber_address:
     type: "address"
     value: "0xbeef123217647014429B7670329782e210884E89"
+  morpho_address:
+    type: "address"
+    value: "0xeb00C490E888286357dC5B0a35D37D9260D11Ab5"
 
 positions:
 
@@ -28,6 +31,21 @@ positions:
       asset_address: ${token_list.xlayer.USDC}
       vault_address: "0xbEEFf8a9057E146E38a1853bdf2c5528184F2Ad4"
     position_tokens: ["0xbEEFf8a9057E146E38a1853bdf2c5528184F2Ad4"]
+
+  # Liquidations — the caliber repays from its own USDC and holds the seized mGLO. Needs an
+  # OracleRegistry price route, then addBaseToken, for mGLO on X Layer before go-live. The
+  # exit (Midas redemption) is not built yet.
+  - id: "109098878165024931993277395413268488407447073548749511115936637931829025289104" # keccak256("morpho.liquidate.xlayer.0x25e03f1449f9a292c3269babf069982ab9b334d287966f760fbff627020ea2d8")
+    group_id: "0"
+    description: "Morpho - liquidate mGLO/USDC 91.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate mGLO/USDC 91.5% (0x25e0…a2d8)"
+      loan_token: ${token_list.xlayer.USDC}
+      collateral_token: "0x45EC1A004142e1874Ceb8f022ee4Bb14eDF37b4A" # mGLO (X Layer)
+      oracle: "0xEFCdd09E2bD4C159bAe0dCdCC529eAFb84C79A1A"
+      irm: "0x5688FF1aBC4089cB69dC0F56727E696A49D77E24"
+      lltv: "915000000000000000"
 
   # Harvesting
   - id: "777"

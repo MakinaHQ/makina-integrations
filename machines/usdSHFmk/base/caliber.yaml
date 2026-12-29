@@ -42,6 +42,67 @@ positions:
       asset_address: ${token_list.base.USDC}
       vault_address: "0xBEEFFFe68dFc2D3BD1ABdAd37c70634973b16478"
 
+  # Liquidations — the caliber repays from its own USDC and holds the seized mGLO until it
+  # redeems it with Midas. Needs addBaseToken(mGLO) on this caliber before go-live; the
+  # OracleRegistry already prices mGLO on Base.
+  - id: "55948954168096303617893841822166485818052925009390814643513582551906800901618" # keccak256("morpho.liquidate.base.0xe0cda5bceeae3b1848cabfadba74ef8bf446e80874068eecbf0687d39b0021d9")
+    group_id: "0"
+    description: "Morpho - liquidate mGLO/USDC 91.5% (oracle 0xbfa7…c5Be)"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate mGLO/USDC 91.5% (0xe0cd…21d9)"
+      loan_token: ${token_list.base.USDC}
+      collateral_token: ${token_list.base.mGLO}
+      oracle: "0xbfa7DB7A65D24AC807DE09419A18eCA44a56c5Be"
+      irm: "0x46415998764C29aB2a25CbeA6254146D50D22687"
+      lltv: "915000000000000000"
+
+  - id: "63779458687693484263819886032587288929014600646574613702279547987872169945854" # keccak256("morpho.liquidate.base.0x29ae7ac08be3a58e11151fed74701fb8e6ffd8e76b1870cf17ad70f332752d0b")
+    group_id: "0"
+    description: "Morpho - liquidate mGLO/USDC 91.5% (oracle 0x182e…A109)"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate mGLO/USDC 91.5% (0x29ae…2d0b)"
+      loan_token: ${token_list.base.USDC}
+      collateral_token: ${token_list.base.mGLO}
+      oracle: "0x182e072F2C9C58c6F19F144c97986F7496c6A109"
+      irm: "0x46415998764C29aB2a25CbeA6254146D50D22687"
+      lltv: "915000000000000000"
+
+  # USDe is redeemed at par through Ethena's Base PSM by the caliber's swap (the Steakhouse
+  # swapper routes USDe -> USDC through the PSM), so no exit position is needed here. Needs
+  # addBaseToken(USDe) and an OracleRegistry price for USDe on Base before go-live.
+  - id: "31167390822132994836240013623246670066724888913951931489960363038854566518589" # keccak256("morpho.liquidate.base.0x54cf9be57fdfa6457a660991907434ff9d295c465a603a50126ff647d50b7354")
+    group_id: "0"
+    description: "Morpho - liquidate USDe/USDC 91.5%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate USDe/USDC 91.5% (0x54cf…7354)"
+      loan_token: ${token_list.base.USDC}
+      collateral_token: "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34" # USDe (Base)
+      oracle: "0xF4b17C79492d68775e22e8Dd0a2Bb22854A39A47"
+      irm: "0x46415998764C29aB2a25CbeA6254146D50D22687"
+      lltv: "915000000000000000"
+
+  # Figure's PRIME (Hastra). Needs addBaseToken(PRIME) and an OracleRegistry price for PRIME
+  # on Base before go-live; the exit (Figure onboarding) is not built yet.
+  - id: "85942536847572228231220977803935922729066080886981331848345455042782647873823" # keccak256("morpho.liquidate.base.0xae1cc0381fb28381ef9a846fc5150f3b7e9a4869bb07946506f7e4407c607030")
+    group_id: "0"
+    description: "Morpho - liquidate PRIME/USDC 86%"
+    instructions: !include "../../../instructions/morpho-liquidation.yaml"
+    vars:
+      label: "Liquidate PRIME/USDC 86% (0xae1c…7030)"
+      loan_token: ${token_list.base.USDC}
+      collateral_token: "0x91cea5EE73eEd4fa2bEde28C1f86128D725e523c" # PRIME (Base)
+      oracle: "0xA0Ea97EaA0450200dCc0E69a072fF5eC0Ba43564"
+      irm: "0x46415998764C29aB2a25CbeA6254146D50D22687"
+      lltv: "860000000000000000"
+
+  # TODO: mGLO redemption (exit for the liquidated mGLO) through
+  # instructions/midas-redemption.yaml against Midas's Base mGLO redemption vault
+  # 0xa80f9bffff91cbc13314fefd05560032af018f18 (USDC payout, greenlist enforced). Needs
+  # Midas's M_GLOBAL_GREENLISTED_ROLE for this caliber and a key-value store deployed for it.
+
   # Harvesting
   - id: "777"
     group_id: "0"
